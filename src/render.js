@@ -308,8 +308,6 @@ ${r.keywords.length ? `<div><div class="s-lbl">Keywords</div><div class="teo-kw"
 <p>Before publication each paper passes two independent reviews of its methods, numbers, claims and references, and most are also run again in MatPlay to confirm the published numbers. These checks are not peer review in the sense of a traditional journal. ${esc(ENV_NOTE)}</p>
 <h2 id="corrections">Corrections</h2>
 <p>Published papers are not edited. A problem found after publication is reported in a dated notice at the top of the paper's page. DOIs are never deleted or reused, and a paper's page is never removed.</p>
-<h2 id="translations">Translations</h2>
-<p>Korean, Simplified Chinese and Japanese versions are machine translations; the English original is the version of record.</p>
 <h2 id="license">License and reuse</h2>
 <p>Papers, figures, tables and PDFs are open access under ${lic}. Reuse requires credit: <b>&ldquo;${PUBLISHER}, ${JOURNAL_TITLE} No. &lt;number&gt;, &lt;DOI or paper URL&gt;&rdquo;</b>. Each paper's Cite panel gives this credit filled in.</p>
 <h2 id="contact">Contact</h2>
