@@ -160,13 +160,13 @@ ${nav === "papers" ? "" : '<a class="brand" href="/"><img src="/matplay-logo.png
 <main><div class="wrap">
 ${body}
 </div></main>
-<footer class="foot"><div class="wrap">
-<div class="foot-row">
-<a class="foot-brand" href="/"><img src="/matplay-logo.png" alt="" width="30" height="30"><span><em>MatPlay</em> Journal</span></a>
-<nav class="foot-nav"><a href="/policies/"${nav === "policies" ? ' class="on"' : ""}>Policies</a><a href="/about/"${nav === "about" ? ' class="on"' : ""}>About</a><a href="/policies/#cite">How to cite</a><a href="/feed.xml">RSS</a><a href="mailto:${config.CONTACT_EMAIL}">${config.CONTACT_EMAIL}</a></nav>
-</div>
-<div class="foot-bar">&copy; ${new Date().getUTCFullYear()} ${PUBLISHER}, ${PUBLISHER_ADDRESS}. Licensed under <a href="${LICENSE.url}" rel="license">${LICENSE.name}</a>. Reuse must credit the source (see Cite).</div>
-</div></footer>
+<footer class="foot"><div class="wrap foot-row">
+<div class="foot-co"><strong>${PUBLISHER_FULL.toUpperCase()}</strong><span>${PUBLISHER_ADDRESS}</span></div>
+<div class="foot-r">
+<nav class="foot-nav"><a href="/policies/"${nav === "policies" ? ' class="on"' : ""}>Policies</a><a href="/about/"${nav === "about" ? ' class="on"' : ""}>About</a><a href="/policies/#cite">How to cite</a><a href="/feed.xml">RSS</a><a href="mailto:${config.CONTACT_EMAIL}">Contact</a></nav>
+<span class="foot-cp">&copy; ${new Date().getUTCFullYear()} ${PUBLISHER}. <a href="${LICENSE.url}" rel="license">${LICENSE.name}</a>, credit required.</span>
+</div></div></footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15V3M3.5 8.5L9 3l5.5 5.5"/></svg></button>
 </body>
 </html>
 `;

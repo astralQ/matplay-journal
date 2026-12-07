@@ -180,16 +180,19 @@ details.cite[open] summary .chev{transform:rotate(180deg)}
 @media (max-width:760px){.teo-mast b{font-size:24px}.teo-search{margin-left:0;width:100%}.teo-det h1{font-size:21px}.teo-tbl{font-size:var(--fs-small)}}
 
 /* Footer */
-.foot{padding:22px 0 26px;margin-top:48px}
-.foot-row{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
-.foot-nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot{margin-top:56px;background:var(--panel);padding:26px 0 28px}
+.foot-row{display:flex;align-items:flex-start;justify-content:space-between;gap:18px 40px;flex-wrap:wrap}
+.foot-co{display:flex;flex-direction:column;gap:6px}
+.foot-co strong{color:var(--tx);font-weight:500;font-size:var(--fs-small);letter-spacing:.02em}
+.foot-r{margin-right:56px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.foot-nav{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:flex-end}
 .foot a{text-decoration:none}
-.foot-nav a:hover,.foot-nav a.on{color:var(--tx);text-decoration:underline}
-.foot-brand{display:inline-flex;align-items:center;gap:8px;font-family:"Oswald",var(--font-sans);font-size:19px;font-weight:600;color:var(--tx)}
-.foot-brand img{width:30px;height:30px}
-.foot-brand em{font-style:normal;color:var(--accent)}
-.foot-bar{margin-top:12px}
-.foot-bar a{display:inline;text-decoration:underline}
+.foot-nav a:hover,.foot-nav a.on,.foot-cp a:hover{color:var(--tx)}
+.foot-cp a{text-decoration:underline}
+@media (max-width:760px){.foot-r{margin-right:0;align-items:flex-start}.foot-nav{justify-content:flex-start}}
+.to-top{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:.92;z-index:20}
+.to-top[hidden]{display:none}
+.to-top:hover{opacity:1}
 /* View toggle, pagination, list view */
 .views{display:inline-flex;gap:2px;margin-left:0}
 .views button{width:34px;height:34px;border-radius:8px;color:var(--tx3);font-size:17px;display:inline-flex;align-items:center;justify-content:center}

@@ -100,6 +100,15 @@
     apply(false, false);
   }
 
+  // Back-to-top button, shown once the page has been scrolled.
+  const top = document.getElementById("to-top");
+  if (top) {
+    const show = () => { top.hidden = window.scrollY < 480; };
+    window.addEventListener("scroll", show, { passive: true });
+    top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+    show();
+  }
+
   // Contents: the section in view is marked.
   const toc = [...document.querySelectorAll(".toc a")];
   if (toc.length && "IntersectionObserver" in window) {
