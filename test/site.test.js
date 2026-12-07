@@ -63,7 +63,7 @@ test("paper page: metadata, citation formats, credit, disclosure, links", async 
   assert.doesNotMatch(html.replace(/<meta[^>]*>/g, ""), /peer review(?!\s+in the sense)/i);
   assert.match(html, /https:\/\/matplay\.astralq\.com\/apps\?paper=72&amp;reproduce=1/);
   assert.match(html, /astralQ \(2026\)\. .*\. MatPlay Journal, No\. 65\. https:\/\/matplay-journal\.astralq\.com\/papers\/72\//);
-  assert.match(html, /Reuse and citation must credit: astralQ, MatPlay Journal No\. 65, https:\/\/matplay-journal\.astralq\.com\/papers\/72\/, licensed under CC BY 4\.0\./);
+  assert.match(html, /requires credit to the source: astralQ, MatPlay Journal, the paper's number and its DOI or URL \(CC BY 4\.0\)/);
   assert.match(html, /author {4}= \{\{astralQ\}\}/);
   assert.match(html, /journal {3}= \{MatPlay Journal\}/);
   assert.doesNotMatch(html, /Scope of experiments.*workflow id|run id/i);
