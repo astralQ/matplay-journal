@@ -2,8 +2,8 @@
 import { JOURNAL_TITLE, LICENSE, PUBLISHER, PUBLISHER_ADDRESS, PUBLISHER_FULL } from "./config.js";
 import { abstractOf, doiOf, isRefs, landingUrlOf, refParts } from "./doi.js";
 
-export const LANG_LABEL = { en: "English", ko: "한국어", zh: "中文", ja: "日本語", de: "Deutsch" };
-export const LANG_ORDER = ["en", "ko", "zh", "ja", "de"];
+export const LANG_LABEL = { en: "English", ko: "한국어", zh: "简体中文", ja: "日本語" };
+export const LANG_ORDER = ["en", "ko", "zh", "ja"];
 const HTML_LANG = { en: "en", ko: "ko", zh: "zh-Hans", ja: "ja", de: "de" };
 
 // The line over a translated paper, in its language (as in the app).

@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-export const LANGS = ["ko", "zh", "ja", "de"];
+export const LANGS = ["ko", "zh", "ja"];
 
 /** A constant literal from an app source file (`const NAME = <JSON>` or `new Set(<JSON array>)`). */
 export function constOf(src, name, fallback) {
