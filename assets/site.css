@@ -39,7 +39,7 @@ main{padding:0 0 72px}
 .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 26px}
 .teo-search{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--node);border:0.5px solid var(--line);border-radius:10px;padding:0 12px;height:36px;width:min(280px,100%);color:var(--tx3)}
 .teo-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--tx);font:inherit}
-.tools select{height:36px;background:var(--node);border:0.5px solid var(--line);border-radius:10px;color:var(--tx);font:inherit;font-size:var(--fs-small);padding:0 10px;cursor:pointer;max-width:220px}
+.tools select{height:36px;background:var(--node);border:0;outline:0;border-radius:10px;color:var(--tx);font:inherit;font-size:var(--fs-small);padding:0 10px;cursor:pointer;max-width:220px}
 .tools select option{background:var(--node2);color:var(--tx)}
 .tools .clear{font-size:var(--fs-small);color:var(--tx2);padding:6px 8px}
 .tools .clear:hover{color:var(--tx)}
@@ -230,3 +230,5 @@ details.cite[open] summary .chev{transform:rotate(180deg)}
 .cite-dl{font-size:var(--fs-caption);color:var(--tx3)}
 .cite-dl a{color:var(--accent);text-decoration:none;margin-left:12px}
 .cite-dl a:hover{text-decoration:underline}
+
+.tools select:focus-visible{box-shadow:0 0 0 1.5px var(--accent)}
