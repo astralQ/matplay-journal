@@ -100,6 +100,14 @@
     apply(false, false);
   }
 
+  // Backspace goes back one page, as on older browsers (not while typing).
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Backspace" || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+    const t = e.target;
+    if (t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (history.length > 1) { e.preventDefault(); history.back(); }
+  });
+
   // Back-to-top button, shown once the page has been scrolled.
   const top = document.getElementById("to-top");
   if (top) {
