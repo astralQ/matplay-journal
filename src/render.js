@@ -184,13 +184,12 @@ ${body}
     const body = `<div class="teo-mast"><img class="mast-logo" src="/matplay-logo.png" alt="" width="56" height="56"><b><em>MatPlay</em> Journal</b><span>${esc(TAGLINE)}</span></div>
 ${config.JOURNAL_ISSN ? `<div class="strip"><span>${issn}</span></div>` : ""}
 <div class="tools">
-<label class="teo-search"><i class="ti ti-search"></i><input id="q" type="search" placeholder="Search papers" aria-label="Search papers" autocomplete="off"></label>
 ${sel("field", "All fields", uniq("field"))}
 ${sel("material", "All materials", uniq("material"))}
 ${sel("node", "All calculations", uniq("node"))}
 ${sel("track", "All tracks", tracks)}
 <button class="clear" id="clear" type="button" hidden>Clear</button>
-<span class="count" id="count">${records.length} papers</span>
+<label class="teo-search"><i class="ti ti-search"></i><input id="q" type="search" placeholder="Search papers" aria-label="Search papers" autocomplete="off"></label>
 <span class="views" role="group" aria-label="View"><button type="button" data-view="grid" aria-label="Card view" title="Card view"><i class="ti ti-layout-grid"></i></button><button type="button" data-view="list" aria-label="List view" title="List view"><i class="ti ti-list"></i></button></span>
 </div>
 <div class="grid" id="papers">
