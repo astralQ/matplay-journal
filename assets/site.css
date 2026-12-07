@@ -27,7 +27,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .theme{width:34px;height:34px;border-radius:8px;color:var(--tx2);display:inline-flex;align-items:center;justify-content:center;font-size:17px}
 .theme:hover{color:var(--tx);background:var(--wash)}
 .theme .ti-sun{display:none}html.light .theme .ti-sun{display:inline}html.light .theme .ti-moon{display:none}
-main{padding:0 0 72px;flex:1 0 auto}
+main{padding:0 0 40px;flex:1 0 auto}
 .foot{border-top:0.5px solid var(--line);color:var(--tx3);font-size:var(--fs-small);padding:22px 0 30px;line-height:1.7}
 .foot a{color:var(--tx2)}
 
@@ -172,7 +172,7 @@ details.cite[open] summary .chev{transform:rotate(180deg)}
 .lic a{color:var(--accent);text-decoration:none}
 
 /* Text pages */
-.doc{max-width:820px;margin:0 auto;font-size:15px;line-height:1.62;color:color-mix(in srgb,var(--tx) 70%,transparent);padding-top:48px}
+.doc{max-width:820px;margin:0 auto;font-size:15px;line-height:1.62;color:color-mix(in srgb,var(--tx) 70%,transparent);padding-top:36px}
 .doc h1{font-size:26px;line-height:1.25;font-weight:400;color:var(--tx);margin:36px 0 18px}
 .doc .lead{color:var(--tx3);font-size:12.5px;margin:0 0 22px}
 .doc h2{font-size:16px;font-weight:400;color:var(--tx);margin:34px 0 10px;padding-top:6px;border-top:1px solid var(--line)}
@@ -186,7 +186,7 @@ details.cite[open] summary .chev{transform:rotate(180deg)}
 @media (max-width:760px){.teo-mast b{font-size:24px}.teo-search{margin-left:0;width:100%}.teo-det h1{font-size:21px}.teo-tbl{font-size:var(--fs-small)}}
 
 /* Footer */
-.foot{margin-top:56px;background:var(--panel);padding:26px 0 28px}
+.foot{margin-top:0;background:var(--panel);padding:26px 0 28px}
 .foot-row{display:flex;align-items:flex-start;justify-content:space-between;gap:18px 40px;flex-wrap:wrap}
 .foot-co{display:flex;flex-direction:column;gap:6px;line-height:1.7}
 .foot-co strong{color:var(--tx);font-weight:500;font-size:var(--fs-small);letter-spacing:.02em}
