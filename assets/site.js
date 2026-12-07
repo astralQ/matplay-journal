@@ -1,5 +1,50 @@
 // MatPlay Journal pages: theme toggle, cover cards that turn over to their summary, search and
 // filters on the paper list, the reader's contents highlight and the Cite panel's copy buttons.
+// Page-view beacon, the same design as the astralQ marketing site's tracker: one view per page
+// load (a browser refresh is not counted) and the time on page when the page is hidden or left,
+// sent to /api/track. Anonymous: a random session id kept in localStorage that rotates after 60
+// minutes without a view. No cookies.
+(() => {
+  const SID_KEY = "aq_sid";
+  const SID_TTL = 60 * 60 * 1000;
+  const uuid = () => { try { return crypto.randomUUID(); } catch { return `${Date.now()}-${Math.random().toString(16).slice(2)}`; } };
+  const sessionId = () => {
+    try {
+      const now = Date.now();
+      const [id, ts] = (localStorage.getItem(SID_KEY) || "").split("|");
+      const sid = id && now - Number(ts) < SID_TTL ? id : uuid();
+      localStorage.setItem(SID_KEY, `${sid}|${now}`);
+      return sid;
+    } catch { return "anon"; }
+  };
+  const device = () => {
+    const ua = navigator.userAgent || "";
+    if (/ipad|tablet/i.test(ua)) return "tablet";
+    if (/mobile|android|iphone/i.test(ua)) return "mobile";
+    return "desktop";
+  };
+  const isReload = () => {
+    try {
+      const nav = performance.getEntriesByType("navigation")[0];
+      if (nav && nav.type) return nav.type === "reload";
+      return performance.navigation?.type === 1;
+    } catch { return false; }
+  };
+  const send = (payload) => {
+    const body = JSON.stringify(payload);
+    try { if (navigator.sendBeacon?.("/api/track", new Blob([body], { type: "application/json" }))) return; } catch { /* fall through */ }
+    try { fetch("/api/track", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {}); } catch { /* ignore */ }
+  };
+  if (isReload()) return;
+  const vid = uuid();
+  const start = Date.now();
+  send({ type: "view", vid, path: location.pathname, referrer: document.referrer || null, sessionId: sessionId(), device: device() });
+  // Time on page: time since the view, sent each time the page is hidden or left (latest wins).
+  const flush = () => send({ type: "dwell", vid, dwellMs: Date.now() - start });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });
+  window.addEventListener("pagehide", flush);
+})();
+
 (() => {
   const root = document.documentElement;
   const KEY = "mpj-theme";
