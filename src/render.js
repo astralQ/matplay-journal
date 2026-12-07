@@ -41,11 +41,11 @@ export function makeRenderer(ctx) {
   const Rich = (s) => refParts(s).map((p) => (p.doi ? `<a href="https://doi.org/${esc(p.doi)}" rel="noopener">https://doi.org/${esc(p.doi)}</a>` : F(p.text))).join("");
   const tagLabel = (t) => "#" + String(t.name).split(/[^\p{L}\p{N}]+/u).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join("");
   const tagHref = (t) => `/?${t.group === "node" ? "node" : t.group}=${encodeURIComponent(t.name)}`;
-  // One muted family (same saturation and lightness, hues from slate-blue through the brand mauve to rose).
-  const HUES = [268, 214, 300, 196, 322, 252, 176, 284];
+  // Muted tones of one saturation and lightness, spread across the colour wheel.
+  const HUES = [214, 160, 28, 350, 268, 190, 96, 14];
   const coverColor = (r) => {
     const h = HUES[(Number(r.num) - 1) % HUES.length];
-    return `linear-gradient(160deg,hsl(${h} 26% 30%),hsl(${h} 28% 19%))`;
+    return `linear-gradient(160deg,hsl(${h} 34% 31%),hsl(${h} 36% 20%))`;
   };
   const paperPath = (key, lang = "en") => `/papers/${key}/${lang === "en" ? "" : lang + "/"}`;
   const doiOfRec = (r) => doiOf(r.key, prefix);
