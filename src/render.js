@@ -164,13 +164,12 @@ ${body}
 </div></main>
 <footer class="foot"><div class="wrap">
 <div class="foot-grid">
-<div class="foot-id"><a class="foot-brand" href="/"><img src="/matplay-logo.png" alt="" width="28" height="28"><span><em>MatPlay</em> Journal</span></a>
-<p>Computational materials studies. Open access, free to read.</p></div>
+<div class="foot-id"><a class="foot-brand" href="/"><img src="/matplay-logo.png" alt="" width="34" height="34"><span><em>MatPlay</em> Journal</span></a>
+<p>Computational materials studies.</p></div>
 <div><h4>Journal</h4><a href="/policies/"${nav === "policies" ? ' class="on"' : ""}>Policies</a><a href="/about/"${nav === "about" ? ' class="on"' : ""}>About</a><a href="/policies/#cite">How to cite</a><a href="/feed.xml">RSS</a></div>
-<div><h4>License</h4><a href="${LICENSE.url}" rel="license">${LICENSE.name}</a><p>Reuse and citation must credit ${PUBLISHER}, ${JOURNAL_TITLE}, the paper's number and its DOI or URL.</p></div>
 <div><h4>Publisher</h4><p>${PUBLISHER_FULL}<br>${PUBLISHER_ADDRESS}</p><a href="mailto:${config.CONTACT_EMAIL}">${config.CONTACT_EMAIL}</a></div>
 </div>
-<div class="foot-bar">&copy; ${new Date().getUTCFullYear()} ${PUBLISHER}. Papers, figures and PDFs are open access under ${LICENSE.name}.</div>
+<div class="foot-bar">&copy; ${new Date().getUTCFullYear()} ${PUBLISHER}. Licensed under <a href="${LICENSE.url}" rel="license">${LICENSE.name}</a>. Reuse must credit the source (see Cite).</div>
 </div></footer>
 </body>
 </html>
@@ -183,7 +182,7 @@ ${body}
     const sel = (key, label, opts) => (opts.length ? `<select data-filter="${key}" aria-label="${label}"><option value="">${label}</option>${opts.map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}</select>` : "");
     const issn = config.JOURNAL_ISSN ? `ISSN ${esc(config.JOURNAL_ISSN)}` : "ISSN pending";
     const body = `<div class="teo-mast"><img class="mast-logo" src="/matplay-logo.png" alt="" width="56" height="56"><b><em>MatPlay</em> Journal</b><span>${esc(TAGLINE)}</span></div>
-<div class="strip"><span>Open access</span>${config.JOURNAL_ISSN ? `<span>${issn}</span>` : ""}</div>
+${config.JOURNAL_ISSN ? `<div class="strip"><span>${issn}</span></div>` : ""}
 <div class="tools">
 <label class="teo-search"><i class="ti ti-search"></i><input id="q" type="search" placeholder="Search papers" aria-label="Search papers" autocomplete="off"></label>
 ${sel("field", "All fields", uniq("field"))}
@@ -262,10 +261,8 @@ ${records.map(card).join("\n")}
     }
     const reproduce = `${APP}/apps?paper=${encodeURIComponent(r.key)}&reproduce=1`;
     const badges = [
-      `<span class="badge oa"><i class="ti ti-lock-open"></i>Open access</span>`,
       r.track ? `<span class="badge">Track ${esc(r.track)}</span>` : "",
       r.reproduced ? `<span class="badge rep"><i class="ti ti-circle-check"></i>Reproduced</span>` : "",
-      `<a class="badge" href="${LICENSE.url}" rel="license">${LICENSE.name}</a>`,
     ].join("");
     const notices = (ctx.notices[r.key] || []).map((n) => `<div class="notice"><b>Notice, ${esc(n.date)}.</b> ${F(n.text)}</div>`).join("");
     const main = `<div class="badges">${badges}</div>
@@ -287,16 +284,15 @@ ${coverImg(r, "c-img", `background:${coverColor(r)};color:#fff`)}
 ${r.reproducible ? `<a class="mbtn primary" href="${esc(reproduce)}" target="_blank" rel="noopener"><i class="ti ti-player-play"></i>Reproduce in MatPlay<i class="ti ti-external-link ext"></i></a>` : ""}
 ${r.pdf ? `<a class="mbtn" href="/pdf/${r.pdf}.pdf" download="MatPlay-Journal-No${r.num}.pdf"><i class="ti ti-download"></i>PDF${tr ? ' <span style="opacity:.7">(English)</span>' : ""}</a>` : ""}
 <details class="cite"><summary><i class="ti ti-quote"></i>Cite<i class="ti ti-chevron-down chev"></i></summary><div class="cite-in">
+<p class="cite-note">Citing or reusing this paper requires credit to the source: ${PUBLISHER}, ${JOURNAL_TITLE}, the paper's number and its DOI or URL (${LICENSE.name}).</p>
 <div class="cite-h">Citation<button type="button" data-copy="cite-plain">Copy</button></div><pre class="plain" id="cite-plain">${esc(plainCite(r))}</pre>
 <div class="cite-h">BibTeX<button type="button" data-copy="cite-bib">Copy</button></div><pre id="cite-bib">${esc(bibtexOf(r))}</pre>
 <div class="cite-h">RIS<a href="/papers/${r.key}/cite.ris" download="MatPlay-Journal-No${r.num}.ris"><i class="ti ti-download"></i>Download</a></div>
 </div></details>
 ${r.reproducible ? `<p class="env">${esc(ENV_NOTE)}</p>` : ""}
-<p class="env">${esc(credit)}</p>
 </div>
 <div><div class="s-lbl">Language</div><div class="langs">${LANG_ORDER.map((l) => (l === lang ? `<span class="on" lang="${HTML_LANG[l]}">${LANG_LABEL[l]}</span>` : langs.includes(l) ? `<a href="${paperPath(r.key, l)}" lang="${HTML_LANG[l]}" hreflang="${HTML_LANG[l]}">${LANG_LABEL[l]}</a>` : `<span class="off" lang="${HTML_LANG[l]}" title="No translation">${LANG_LABEL[l]}</span>`)).join("")}</div></div>
 <div class="toc-box"><div class="s-lbl">Contents</div><ul class="toc">${secs.map((s) => `<li><a href="#${s.id}">${F(s.title)}</a></li>`).join("")}${related.length ? `<li><a href="#related">Related papers</a></li>` : ""}</ul></div>
-<div><div class="s-lbl">License</div><p class="lic">Open access under <a href="${LICENSE.url}" rel="license">${LICENSE.name}</a>. ${esc(credit)}</p></div>
 ${r.keywords.length ? `<div><div class="s-lbl">Keywords</div><div class="teo-kw">${r.keywords.map((k) => `<span>${F(k)}</span>`).join("")}</div></div>` : ""}
 </aside>`;
     const alt = langs.map((l) => `<link rel="alternate" hreflang="${HTML_LANG[l]}" href="${ORIGIN}${paperPath(r.key, l)}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${ORIGIN}${paperPath(r.key)}">\n`;
