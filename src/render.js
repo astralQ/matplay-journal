@@ -41,9 +41,10 @@ export function makeRenderer(ctx) {
   const Rich = (s) => refParts(s).map((p) => (p.doi ? `<a href="https://doi.org/${esc(p.doi)}" rel="noopener">https://doi.org/${esc(p.doi)}</a>` : F(p.text))).join("");
   const tagLabel = (t) => "#" + String(t.name).split(/[^\p{L}\p{N}]+/u).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join("");
   const tagHref = (t) => `/?${t.group === "node" ? "node" : t.group}=${encodeURIComponent(t.name)}`;
-  // The app's cover colours (lighter muted set, by displayed number), so a card looks the same here and in the app.
-  const COVER_SET = ["#5E86A6", "#4F8C86", "#A8705A", "#7F8A55", "#6A78AE", "#A88A50", "#8A7299", "#62905E", "#A0667E", "#4E8AA0"];
-  const coverColor = (r) => COVER_SET[(Number(r.num) - 1) % COVER_SET.length];
+  // Same rule as the app: papers out by 11/05/2026 keep their COVER colour (by paper key), later papers take COVER_LIGHT (by displayed number).
+  const coverColor = (r) => (look.COVER_KEPT.has(r.key)
+    ? look.COVER[(Number(r.key) - 1) % look.COVER.length] || look.COVER[0]
+    : look.COVER_LIGHT[(Number(r.num) - 1) % look.COVER_LIGHT.length] || look.COVER_LIGHT[0]);
   const paperPath = (key, lang = "en") => `/papers/${key}/${lang === "en" ? "" : lang + "/"}`;
   const doiOfRec = (r) => doiOf(r.key, prefix);
   const linkOf = (r) => (doiOfRec(r) ? `https://doi.org/${doiOfRec(r)}` : landingUrlOf(r.key, ORIGIN));
