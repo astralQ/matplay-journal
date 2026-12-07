@@ -147,8 +147,7 @@ export function makeRenderer(ctx) {
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${ORIGIN}${path}">
 <meta name="twitter:card" content="summary">
-${head}<script>try{var t=localStorage.getItem("mpj-theme");if(t==="light")document.documentElement.classList.add("light")}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+${head}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
 <link rel="stylesheet" href="${ctx.assets.css}">
 <script src="${ctx.assets.js}" defer></script>
@@ -156,7 +155,7 @@ ${head}<script>try{var t=localStorage.getItem("mpj-theme");if(t==="light")docume
 <body>
 <header class="top"><div class="wrap">
 ${nav === "papers" ? "" : '<a class="brand" href="/"><img src="/matplay-logo.png" alt="" width="36" height="36"><span><em>MatPlay</em> Journal</span></a>'}
-<span class="top-r"><span class="lang-sel" title="Language"><i class="ti ti-world" aria-hidden="true"></i><select id="lang-sel" aria-label="Language"${paper ? ` data-paper="${paper.key}"` : ""}>${LANG_ORDER.map((l) => `<option value="${l}" lang="${HTML_LANG[l]}"${l === lang ? " selected" : ""}${paper && !paper.langs.includes(l) ? " disabled" : ""}>${LANG_LABEL[l]}</option>`).join("")}</select><i class="ti ti-chevron-down" aria-hidden="true"></i></span><button class="theme" type="button" data-theme-toggle aria-label="Light or dark theme"><i class="ti ti-moon"></i><i class="ti ti-sun"></i></button></span>
+<span class="top-r"><span class="lang-sel" title="Language"><i class="ti ti-world" aria-hidden="true"></i><select id="lang-sel" aria-label="Language"${paper ? ` data-paper="${paper.key}"` : ""}>${LANG_ORDER.map((l) => `<option value="${l}" lang="${HTML_LANG[l]}"${l === lang ? " selected" : ""}${paper && !paper.langs.includes(l) ? " disabled" : ""}>${LANG_LABEL[l]}</option>`).join("")}</select><i class="ti ti-chevron-down" aria-hidden="true"></i></span></span>
 </div></header>
 <main><div class="wrap">
 ${body}

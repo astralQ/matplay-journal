@@ -1,4 +1,4 @@
-// MatPlay Journal pages: theme toggle, cover cards that turn over to their summary, search and
+// MatPlay Journal pages (dark theme only): cover cards that turn over to their summary, search and
 // filters on the paper list, the reader's contents highlight and the Cite panel's copy buttons.
 // Page-view beacon, the same design as the astralQ marketing site's tracker: one view per page
 // load (a browser refresh is not counted) and the time on page when the page is hidden or left,
@@ -46,15 +46,6 @@
 })();
 
 (() => {
-  const root = document.documentElement;
-  const KEY = "mpj-theme";
-
-  document.querySelectorAll("[data-theme-toggle]").forEach((b) => b.addEventListener("click", () => {
-    const light = !root.classList.contains("light");
-    root.classList.toggle("light", light);
-    try { localStorage.setItem(KEY, light ? "light" : "dark"); } catch { /* this visit only */ }
-  }));
-
   // A card turns over once a mouse pointer rests on it, one card at a time; touch opens the paper.
   let timer = 0;
   document.querySelectorAll(".teo-cov.flips").forEach((c) => {
