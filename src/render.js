@@ -161,13 +161,11 @@ ${nav === "papers" ? "" : '<a class="brand" href="/"><img src="/matplay-logo.png
 ${body}
 </div></main>
 <footer class="foot"><div class="wrap">
-<div class="foot-grid">
-<div class="foot-id"><a class="foot-brand" href="/"><img src="/matplay-logo.png" alt="" width="34" height="34"><span><em>MatPlay</em> Journal</span></a>
-<p>Computational materials studies.</p></div>
-<div><h4>Journal</h4><a href="/policies/"${nav === "policies" ? ' class="on"' : ""}>Policies</a><a href="/about/"${nav === "about" ? ' class="on"' : ""}>About</a><a href="/policies/#cite">How to cite</a><a href="/feed.xml">RSS</a></div>
-<div><h4>Publisher</h4><p>${PUBLISHER_FULL}<br>${PUBLISHER_ADDRESS}</p><a href="mailto:${config.CONTACT_EMAIL}">${config.CONTACT_EMAIL}</a></div>
+<div class="foot-row">
+<a class="foot-brand" href="/"><img src="/matplay-logo.png" alt="" width="30" height="30"><span><em>MatPlay</em> Journal</span></a>
+<nav class="foot-nav"><a href="/policies/"${nav === "policies" ? ' class="on"' : ""}>Policies</a><a href="/about/"${nav === "about" ? ' class="on"' : ""}>About</a><a href="/policies/#cite">How to cite</a><a href="/feed.xml">RSS</a><a href="mailto:${config.CONTACT_EMAIL}">${config.CONTACT_EMAIL}</a></nav>
 </div>
-<div class="foot-bar">&copy; ${new Date().getUTCFullYear()} ${PUBLISHER}. Licensed under <a href="${LICENSE.url}" rel="license">${LICENSE.name}</a>. Reuse must credit the source (see Cite).</div>
+<div class="foot-bar">&copy; ${new Date().getUTCFullYear()} ${PUBLISHER}, ${PUBLISHER_ADDRESS}. Licensed under <a href="${LICENSE.url}" rel="license">${LICENSE.name}</a>. Reuse must credit the source (see Cite).</div>
 </div></footer>
 </body>
 </html>

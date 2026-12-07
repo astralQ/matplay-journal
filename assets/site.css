@@ -180,22 +180,16 @@ details.cite[open] summary .chev{transform:rotate(180deg)}
 @media (max-width:760px){.teo-mast b{font-size:24px}.teo-search{margin-left:0;width:100%}.teo-det h1{font-size:21px}.teo-tbl{font-size:var(--fs-small)}}
 
 /* Footer */
-.foot{padding:36px 0 22px;margin-top:48px}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1.6fr;gap:40px}
-.foot h4{margin:0 0 10px;font-size:var(--fs-small);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)}
-.foot a{display:block;text-decoration:none;padding:2px 0}
-.foot a:hover,.foot a.on{color:var(--tx);text-decoration:underline}
-.foot p{margin:6px 0 8px}
-.foot-brand{display:inline-flex!important;align-items:center;gap:8px;font-family:"Oswald",var(--font-sans);font-size:20px;font-weight:600;color:var(--tx)!important}
-.foot-brand img{width:34px;height:34px}
+.foot{padding:22px 0 26px;margin-top:48px}
+.foot-row{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+.foot-nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot a{text-decoration:none}
+.foot-nav a:hover,.foot-nav a.on{color:var(--tx);text-decoration:underline}
+.foot-brand{display:inline-flex;align-items:center;gap:8px;font-family:"Oswald",var(--font-sans);font-size:19px;font-weight:600;color:var(--tx)}
+.foot-brand img{width:30px;height:30px}
 .foot-brand em{font-style:normal;color:var(--accent)}
-.foot-bar{margin-top:28px;padding-top:16px;border-top:0.5px solid var(--line)}
-.foot-bar a{display:inline}
-@media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
-
-.teo-mast .mast-logo{width:56px;height:56px;align-self:center;position:relative;top:-5px;margin-right:2px}
-
+.foot-bar{margin-top:12px}
+.foot-bar a{display:inline;text-decoration:underline}
 /* View toggle, pagination, list view */
 .views{display:inline-flex;gap:2px;margin-left:0}
 .views button{width:34px;height:34px;border-radius:8px;color:var(--tx3);font-size:17px;display:inline-flex;align-items:center;justify-content:center}
