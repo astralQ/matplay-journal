@@ -114,17 +114,16 @@ export function makeRenderer(ctx) {
   const arrow = `<svg width="19" height="8" viewBox="0 0 19 8" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0.75 4H18M14.75 0.9L18 4L14.75 7.1"/></svg>`;
   const continuing = (s) => s.replace(/[.\u3002\s]+$/u, "") + "\u2026";
   const card = (r) => {
-    const bg = coverColor(r);
-    const of = (g) => r.tags.filter((t) => t.group === g).map((t) => t.name).join("|");
+        const of = (g) => r.tags.filter((t) => t.group === g).map((t) => t.name).join("|");
     const hay = [r.title, ...Object.values(r.translations).map((t) => t.title), r.comp, r.num, `no.${r.num}`, ...r.tags.map((t) => t.name), ...r.keywords, r.brief].join(" ").toLowerCase();
     return `<a class="teo-cov${r.brief ? " flips" : ""}" href="${paperPath(r.key)}" data-hay="${esc(hay)}" data-field="${esc(of("field"))}" data-material="${esc(of("material"))}" data-node="${esc(of("node"))}" data-track="${esc(r.track || "")}">`
-      + `<div class="f-in"><div class="f-face f-front" style="background:${bg}">`
+      + `<div class="f-in"><div class="f-face f-front">`
       + `<div class="c-top"><span>MatPlay Journal</span><span>No.${r.num}</span></div>`
       + coverImg(r)
       + `<div class="c-title">${F(r.title)}</div>`
       + `<div class="c-tags">${r.tags.map((t) => `<span class="c-tag">${esc(tagLabel(t))}</span>`).join("")}</div>`
       + `<div class="c-bot"><span>${r.date}</span><span>${r.reproduced ? "Reproduced" : ""}</span></div></div>`
-      + (r.brief ? `<div class="f-face f-back" style="background:${bg}" aria-hidden="true"><div class="c-top"><span>MatPlay Journal</span><span>No.${r.num}</span></div><p class="c-brief">${F(continuing(r.brief))}</p><span class="c-read">Read more ${arrow}</span></div>` : "")
+      + (r.brief ? `<div class="f-face f-back" aria-hidden="true"><div class="c-top"><span>MatPlay Journal</span><span>No.${r.num}</span></div><p class="c-brief">${F(continuing(r.brief))}</p><span class="c-read">Read more ${arrow}</span></div>` : "")
       + `</div></a>`;
   };
 
@@ -145,7 +144,7 @@ export function makeRenderer(ctx) {
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${ORIGIN}${path}">
 <meta name="twitter:card" content="summary">
-${head}<script>try{var t=localStorage.getItem("mpj-theme");if(t?t==="light":matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.classList.add("light")}catch(e){}</script>
+${head}<script>try{var t=localStorage.getItem("mpj-theme");if(t==="light")document.documentElement.classList.add("light")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
@@ -190,11 +189,13 @@ ${sel("node", "All calculations", uniq("node"))}
 ${sel("track", "All tracks", tracks)}
 <button class="clear" id="clear" type="button" hidden>Clear</button>
 <span class="count" id="count">${records.length} papers</span>
+<span class="views" role="group" aria-label="View"><button type="button" data-view="grid" aria-label="Card view" title="Card view"><i class="ti ti-layout-grid"></i></button><button type="button" data-view="list" aria-label="List view" title="List view"><i class="ti ti-list"></i></button></span>
 </div>
 <div class="grid" id="papers">
 ${records.map(card).join("\n")}
 </div>
-<div class="teo-empty" id="empty" hidden>No papers match.</div>`;
+<div class="teo-empty" id="empty" hidden>No papers match.</div>
+<nav class="pager" id="pager" aria-label="Pages" hidden></nav>`;
     const head = `<meta property="og:type" content="website">\n`;
     return shell({ title: `${JOURNAL_TITLE}: computational materials studies`, description: DESCRIPTION, path: "/", head, body, nav: "papers" });
   };

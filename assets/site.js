@@ -14,7 +14,7 @@
   let timer = 0;
   document.querySelectorAll(".teo-cov.flips").forEach((c) => {
     c.addEventListener("pointerenter", (e) => {
-      if (e.pointerType !== "mouse") return;
+      if (e.pointerType !== "mouse" || c.parentElement.classList.contains("list")) return;
       clearTimeout(timer);
       timer = setTimeout(() => c.classList.add("on"), 300);
     });
@@ -36,30 +36,68 @@
       const v = params.get(s.dataset.filter);
       if (v && [...s.options].some((o) => o.value === v)) s.value = v;
     }
-    const apply = (push) => {
+    const PAGE = 15;
+    const pager = document.getElementById("pager");
+    let page = Math.max(1, parseInt(params.get("page") || "1", 10) || 1);
+    let view = params.get("view") || "";
+    try { if (!view) view = localStorage.getItem("mpj-view") || ""; } catch { /* default */ }
+    if (view !== "list") view = "grid";
+    const setView = (v, push) => {
+      view = v;
+      grid.classList.toggle("list", v === "list");
+      document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
+      try { localStorage.setItem("mpj-view", v); } catch { /* this visit only */ }
+      if (push) apply(true, false);
+    };
+    const apply = (push, reset = true) => {
+      if (reset && push) page = 1;
       const words = (q?.value || "").toLowerCase().split(/\s+/).filter(Boolean);
-      let n = 0;
-      for (const c of cards) {
+      const hits = cards.filter((c) => {
         const hay = c.dataset.hay || "";
-        const ok = words.every((w) => hay.includes(w)) && sels.every((s) => !s.value || (c.dataset[s.dataset.filter] || "").split("|").includes(s.value));
-        c.hidden = !ok;
-        if (ok) n++;
-      }
+        return words.every((w) => hay.includes(w)) && sels.every((s) => !s.value || (c.dataset[s.dataset.filter] || "").split("|").includes(s.value));
+      });
+      const n = hits.length;
+      const pages = Math.max(1, Math.ceil(n / PAGE));
+      page = Math.min(page, pages);
+      const shown = new Set(hits.slice((page - 1) * PAGE, page * PAGE));
+      for (const c of cards) c.hidden = !shown.has(c);
       if (count) count.textContent = n === cards.length ? `${n} papers` : `${n} of ${cards.length} papers`;
       if (empty) empty.hidden = n > 0;
       if (clear) clear.hidden = !(words.length || sels.some((s) => s.value));
+      if (pager) {
+        pager.hidden = pages < 2;
+        const b = (label, p, o = {}) => `<button type="button" data-page="${p}"${o.on ? ' aria-current="page" class="on"' : ""}${o.off ? " disabled" : ""}${o.aria ? ` aria-label="${o.aria}"` : ""}>${label}</button>`;
+        const nums = [];
+        for (let i = 1; i <= pages; i++) if (i === 1 || i === pages || Math.abs(i - page) <= 1) nums.push(i);
+        let html = b("&lsaquo;", page - 1, { off: page === 1, aria: "Previous page" });
+        let last = 0;
+        for (const i of nums) { if (i - last > 1) html += "<span>&hellip;</span>"; html += b(i, i, { on: i === page }); last = i; }
+        html += b("&rsaquo;", page + 1, { off: page === pages, aria: "Next page" });
+        pager.innerHTML = html;
+      }
       if (push) {
         const p = new URLSearchParams();
         if (q?.value.trim()) p.set("q", q.value.trim());
         for (const s of sels) if (s.value) p.set(s.dataset.filter, s.value);
+        if (page > 1) p.set("page", String(page));
+        if (view === "list") p.set("view", "list");
         const qs = p.toString();
         history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
       }
     };
+    pager?.addEventListener("click", (e) => {
+      const t = e.target.closest("button[data-page]");
+      if (!t || t.disabled) return;
+      page = Number(t.dataset.page);
+      apply(true, false);
+      grid.scrollIntoView({ block: "start" });
+    });
+    document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view, true)));
     q?.addEventListener("input", () => apply(true));
     sels.forEach((s) => s.addEventListener("change", () => apply(true)));
     clear?.addEventListener("click", () => { if (q) q.value = ""; sels.forEach((s) => { s.value = ""; }); apply(true); });
-    apply(false);
+    setView(view, false);
+    apply(false, false);
   }
 
   // Contents: the section in view is marked.
