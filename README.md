@@ -1,0 +1,54 @@
+# MatPlay Journal site
+
+Static site of MatPlay Journal, served at https://matplay-journal.astralq.com. The papers are written and kept in the MatPlay app repository (`web/lib/journal/`); this repository only turns the papers published at a given moment into a static site in `dist/`.
+
+Node 22.18 or later. No dependencies.
+
+## Commands
+
+```sh
+npm run build -- --app <path to the app checkout> [--now 2026-12-20T14:30:00Z] [--out dist]
+npm run check-gate -- --app <path> [--now <ISO>]   # without --now: the instant of the last build
+npm test                                            # MATPLAY_APP=<path> if the app is not ../mp-wt-doi
+npm run serve                                       # dist/ on http://localhost:8788
+npm run deposit -- --app <path> [--all] [--dry-run]
+```
+
+`--app` defaults to `$MATPLAY_APP`, else the sibling folder `../mp-wt-doi`.
+
+## Publication gate
+
+A paper is published when it is in the app's `PUBLISH_ORDER` and its slot (09:00 US Eastern on its day) has come (`isPublished` in `catalog.ts`). `src/published.js` is the only code that reads the full source; pages, the paper list and its search data, the sitemap, the feed, related cards, PDFs, figures and covers are all built from what it returns. `npm run check-gate` scans the output for anything of an unpublished paper (page paths, links, titles in every language, summaries, numbers, DOI suffixes, PDF, figure and cover files) and for files no published paper accounts for, and fails if it finds any.
+
+## Pages
+
+- `/` all published papers, newest first, with search and filters (field, material, calculation, track)
+- `/papers/<key>/` a paper (English original); `/papers/<key>/<ko|zh|ja|de>/` machine translations; `/papers/<key>/cite.ris`
+- `/policies/`, `/about/`, `/feed.xml` (Atom), `/sitemap.xml`, `/robots.txt`, `/404.html`
+- `/pdf/<hash>.pdf`, `/fig/<hash>.png`, `/cover/<hash>.svg` (crystal structures drawn at build time)
+
+A paper's address `/papers/<key>/` uses its data key, never its displayed number, and is permanent.
+
+## DOIs and Crossref
+
+`journal.config.json` holds `DOI_PREFIX`, `DEPOSITOR_EMAIL`, `JOURNAL_ISSN` and `JOURNAL_DOI` (empty: DOIs off). A paper's DOI is `<prefix>/mpj.<key padded to 3>`; its resource URL is `https://matplay-journal.astralq.com/papers/<key>/`.
+
+`npm run deposit` posts Crossref 5.3.1 XML to https://doi.crossref.org/servlet/deposit with `CROSSREF_USERNAME` / `CROSSREF_PASSWORD` from the environment. It is a no-op until the prefix, the email and both secrets are set. No record is kept: each run deposits the papers published in the last 3 days (Crossref accepts redeposits of a DOI), and `--all` deposits every published paper.
+
+## Corrections
+
+Published papers are not edited. A dated notice goes in `notices.json`: `{ "<key>": [{ "date": "MM/DD/YYYY", "text": "..." }] }`.
+
+## Deploy
+
+Cloudflare Worker `matplay-journal` with static assets (`wrangler.jsonc`, assets from `dist/`, 404 page, custom domain `matplay-journal.astralq.com`):
+
+```sh
+npm run build -- --app <app path> && npm run check-gate -- --app <app path> && npx wrangler deploy
+```
+
+The daily job lives in the app repository: copy `ci/journal-site.yml` to its `.github/workflows/`. It runs at 09:05 US Eastern (two UTC crons and a time check) and on manual dispatch, checks out the app (main) and this repository, builds, runs the gate check and the tests, deploys with `wrangler deploy` (secret `CLOUDFLARE_API_TOKEN`) and runs the Crossref deposit (secrets `CROSSREF_USERNAME`, `CROSSREF_PASSWORD`).
+
+## License
+
+Papers, figures and PDFs: CC BY 4.0. Reuse and citation must credit: astralQ, MatPlay Journal No. <number>, <DOI or paper URL>, licensed under CC BY 4.0.
