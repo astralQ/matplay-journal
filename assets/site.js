@@ -211,3 +211,26 @@
     sync();
   });
 })();
+
+// Figures: click to enlarge; "Cite this figure" copies a ready credit line.
+(() => {
+  document.addEventListener("click", (e) => {
+    const z = e.target.closest("[data-zoom]");
+    if (z) {
+      const box = document.createElement("div");
+      box.className = "lightbox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Enlarged figure");
+      const im = document.createElement("img"); im.src = z.querySelector("img").src; im.alt = z.querySelector("img").alt;
+      box.appendChild(im);
+      const onKey = (k) => { if (k.key === "Escape") close(); };
+      const close = () => { box.remove(); document.removeEventListener("keydown", onKey); };
+      box.addEventListener("click", close); document.addEventListener("keydown", onKey);
+      document.body.appendChild(box);
+      return;
+    }
+    const c = e.target.closest("[data-cite-text]");
+    if (c) {
+      const t = c.dataset.citeText, old = c.innerHTML;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(() => {}).finally(() => { c.textContent = "Copied"; setTimeout(() => { c.innerHTML = old; }, 1600); });
+    }
+  });
+})();

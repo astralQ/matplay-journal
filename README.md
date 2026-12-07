@@ -24,7 +24,7 @@ A paper is published when it is in the app's `PUBLISH_ORDER` and its slot (09:00
 
 - `/` all published papers, newest first, with search and filters (field, material, calculation, track)
 - `/papers/<key>/` a paper (English original); `/papers/<key>/<ko|zh|ja|de>/` machine translations; `/papers/<key>/cite.ris`
-- `/policies/`, `/about/`, `/feed.xml` (Atom), `/sitemap.xml`, `/robots.txt`, `/404.html`
+- `/policies/`, `/feed.xml` (Atom), `/sitemap.xml`, `/robots.txt`, `/404.html`
 - `/pdf/<hash>.pdf`, `/fig/<hash>.png`, `/cover/<hash>.svg` (crystal structures drawn at build time)
 
 A paper's address `/papers/<key>/` uses its data key, never its displayed number, and is permanent.

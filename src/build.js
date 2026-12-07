@@ -74,7 +74,6 @@ export async function build({ appPath, now, out = path.join(ROOT, "dist"), confi
     put(`papers/${r.key}/cite.bib`, R.bibtexOf(r));
   }
   put("policies/index.html", R.policiesPage()); pages++;
-  put("about/index.html", R.aboutPage(records.length)); pages++;
   put("404.html", R.notFoundPage()); pages++;
   put("feed.xml", R.feed(records, now));
   put("sitemap.xml", R.sitemap(records));

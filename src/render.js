@@ -163,8 +163,8 @@ ${body}
 <footer class="foot"><div class="wrap foot-row">
 <div class="foot-co"><strong>${PUBLISHER_FULL.toUpperCase()}</strong><span>${PUBLISHER_ADDRESS}</span></div>
 <div class="foot-r">
-<nav class="foot-nav"><a href="/policies/"${nav === "policies" ? ' class="on"' : ""}>Policies</a><a href="/about/"${nav === "about" ? ' class="on"' : ""}>About</a><a href="mailto:${config.CONTACT_EMAIL}">Contact</a></nav>
-<span class="foot-cp">&copy; ${new Date().getUTCFullYear()} ${PUBLISHER}. <a href="${LICENSE.url}" rel="license">${LICENSE.name}</a>, credit required.</span>
+<nav class="foot-nav"><a href="/policies/"${nav === "policies" ? ' class="on"' : ""}>Policies</a><a href="mailto:${config.CONTACT_EMAIL}">Contact</a></nav>
+<span class="foot-cp">&copy; ${new Date().getUTCFullYear()} ${PUBLISHER}</span>
 </div></div></footer>
 <button class="to-top" id="to-top" type="button" aria-label="Back to top" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15V3M3.5 8.5L9 3l5.5 5.5"/></svg></button>
 </body>
@@ -198,16 +198,21 @@ ${records.map(card).join("\n")}
   };
 
   // ---- Paper ----
-  const figHtml = (r, b) => {
+  const figNum = (b, i) => { const m = /^\s*Fig(?:ure|\.)?\s*(\d+)/i.exec(b.caption || ""); return m ? m[1] : String(i); };
+  const figHtml = (r, b, i) => {
     const f = r.figs.get(b.src);
     if (!f) return "";
+    const n = figNum(b, i);
     const wh = f.size ? ` width="${f.size.w}" height="${f.size.h}"` : "";
-    return `<figure><img src="/fig/${f.hash}.png"${wh} alt="${esc(b.caption ? b.caption.slice(0, 160) : "Figure")}" loading="lazy">${b.caption ? `<figcaption>${F(b.caption)}</figcaption>` : ""}</figure>`;
+    const link = `${landingUrlOf(r.key, ORIGIN)}#fig-${n}`;
+    const cite = `${PUBLISHER}, ${JOURNAL_TITLE} No. ${r.num}, Figure ${n}. ${link} (${LICENSE.name})`;
+    return `<figure id="fig-${n}"><button type="button" class="zoom" data-zoom aria-label="Enlarge figure ${n}"><img src="/fig/${f.hash}.png"${wh} alt="${esc(b.caption ? b.caption.slice(0, 160) : "Figure " + n)}" loading="lazy"></button>${b.caption ? `<figcaption>${F(b.caption)}</figcaption>` : ""}<div class="fig-act"><button type="button" data-cite-text="${esc(cite)}"><i class="ti ti-quote" aria-hidden="true"></i>Cite this figure</button><a href="#fig-${n}" aria-label="Link to figure ${n}"><i class="ti ti-link" aria-hidden="true"></i>Link</a></div></figure>`;
   };
+  let figCount = 0;
   const blockHtml = (r, b, refs) => {
     if (b.t === "h") return `<h3>${F(b.text)}</h3>`;
     if (b.t === "cap") return `<p class="cap">${F(b.text)}</p>`;
-    if (b.t === "fig") return figHtml(r, b);
+    if (b.t === "fig") return figHtml(r, b, ++figCount);
     if (b.t === "table") {
       const [h, ...rows] = b.rows;
       return `<div class="tblw"><table class="teo-tbl"><thead><tr>${h.map((c) => `<th>${F(c)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((c) => `<td>${F(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -241,12 +246,20 @@ ${records.map(card).join("\n")}
     return s.length <= 300 ? s : s.slice(0, 297).replace(/\s+\S*$/, "") + "\u2026";
   };
 
+  const glance = (r, shown) => {
+    if (!r.brief) return "";
+    const first = shown.sections.flatMap((x) => x.blocks).find((x) => x.t === "fig" && r.figs.get(x.src));
+    const f = first && r.figs.get(first.src);
+    const n = first ? figNum(first, 1) : "";
+    return `<aside class="glance" aria-label="At a glance">${f ? `<a class="g-fig" href="#fig-${n}"><img src="/fig/${f.hash}.png" alt="" loading="lazy"></a>` : ""}<div class="g-txt"><div class="s-lbl">At a glance</div><p>${F(r.brief)}</p></div></aside>`;
+  };
   const paperPage = (r, lang, related) => {
     const tr = lang === "en" ? null : r.translations[lang];
     const shown = tr || { title: r.title, sections: r.sections };
     const langs = LANG_ORDER.filter((l) => l === "en" || r.translations[l]);
     const doi = doiOfRec(r);
     const path = paperPath(r.key, lang);
+    figCount = 0;
     const secs = shown.sections.map((s, i) => ({ id: `sec-${i + 1}`, title: s.title, html: s.blocks.map((b) => blockHtml(r, b, isRefs(r.sections[i] || s))).join("\n") }));
     if (r.si.length || r.scope) {
       secs.push({
@@ -268,6 +281,7 @@ ${doi ? `<p class="doi">DOI <a href="https://doi.org/${esc(doi)}">https://doi.or
 <p class="teo-status"><b>${esc(disclosureOf(r))}</b> Computational results; no experimental validation.</p>
 ${notices}${tr ? `<div class="teo-mt" lang="${HTML_LANG[lang]}"><i class="ti ti-language" aria-hidden="true"></i><span>${esc(MT_NOTE[lang])} <a href="${paperPath(r.key)}" lang="en" style="color:var(--accent)">${esc(ORIGINAL_LINK[lang])}</a></span></div>` : ""}
 <div class="teo-dtags">${r.tags.map((t) => `<a class="teo-hash" href="${tagHref(t)}">${esc(tagLabel(t))}</a>`).join("")}</div>
+${glance(r, shown)}
 <article class="teo-body">
 ${secs.map((s) => `<section id="${s.id}"><h2>${F(s.title)}</h2>\n${s.html}</section>`).join("\n")}
 </article>
@@ -311,14 +325,6 @@ ${r.keywords.length ? `<div><div class="s-lbl">Keywords</div><div class="teo-kw"
 <h2 id="license">License and reuse</h2>
 <p>Papers, figures, tables and PDFs are open access under ${lic}. Reuse requires credit: <b>&ldquo;${PUBLISHER}, ${JOURNAL_TITLE} No. &lt;number&gt;, &lt;DOI or paper URL&gt;&rdquo;</b>. Each paper's Cite panel gives this credit filled in.</p>`, "/policies/", "policies");
 
-  const aboutPage = (count) => doc("About MatPlay Journal", TAGLINE + ".", `
-<p>${JOURNAL_TITLE} publishes short computational materials studies: doping and substitution screens, electrolyte and cathode stability, band gaps and band structures, phonons, reaction energies, synthesis routes and benchmarks of the methods themselves. Each study is planned, run and written by MatPlay AI on <a href="${APP}">MatPlay</a>, astralQ's platform for materials computation, and is published only after two independent reviews; most are also reproduced automatically before publication (see the <a href="/policies/">policies</a>).</p>
-<p>All papers are open access under ${lic}, with full text in English and machine translations in Korean, Chinese, Japanese and German, figures, references with DOI links, a PDF, and the workflow behind the results.</p>
-<h2>Publisher</h2>
-<p>${PUBLISHER_FULL}, ${PUBLISHER_ADDRESS}. ${config.JOURNAL_ISSN ? `ISSN ${esc(config.JOURNAL_ISSN)}.` : ""}${prefix ? " DOIs are registered with Crossref." : ""}</p>
-<h2>Contact</h2>
-<p>${mail}</p>`, "/about/", "about");
-
   const notFoundPage = () => shell({ title: `Page not found | ${JOURNAL_TITLE}`, description: "Page not found.", path: "/404", body: `<div class="doc"><h1>Page not found</h1><p class="lead">There is no page at this address. <a href="/">All papers</a></p></div>` });
 
   // ---- Feed, sitemap, robots ----
@@ -351,7 +357,7 @@ ${r.tags.map((t) => `<category term="${x(t.name)}"/>`).join("")}
   const sitemap = (records) => {
     const u = (loc, lastmod, alts = []) => `<url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}${alts.map(([l, h]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${h}"/>`).join("")}</url>`;
     const latest = records.length ? records[0].day : undefined;
-    const rows = [u(`${ORIGIN}/`, latest), u(`${ORIGIN}/policies/`), u(`${ORIGIN}/about/`)];
+    const rows = [u(`${ORIGIN}/`, latest), u(`${ORIGIN}/policies/`)];
     for (const r of records) {
       const langs = LANG_ORDER.filter((l) => l === "en" || r.translations[l]);
       const alts = langs.map((l) => [HTML_LANG[l], ORIGIN + paperPath(r.key, l)]);
@@ -361,5 +367,5 @@ ${r.tags.map((t) => `<category term="${x(t.name)}"/>`).join("")}
   };
   const robots = () => `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`;
 
-  return { indexPage, paperPage, policiesPage, aboutPage, notFoundPage, feed, sitemap, robots, risOf, bibtexOf, plainCite, creditOf, citationMetaOf, descriptionOf, paperPath, card, F };
+  return { indexPage, paperPage, policiesPage, notFoundPage, feed, sitemap, robots, risOf, bibtexOf, plainCite, creditOf, citationMetaOf, descriptionOf, paperPath, card, F };
 }

@@ -267,3 +267,17 @@ details.cite[open] summary .chev{transform:rotate(180deg)}
 .mast-cta{margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:12px;background:var(--accent);color:#fff;font-size:var(--fs-body);font-weight:600;text-decoration:none}
 .mast-cta:hover{filter:brightness(1.1)}
 .mast-cta .ti{font-size:18px}
+
+/* Figures: enlarge, cite; at-a-glance box */
+.teo-body figure .zoom{display:block;padding:0;cursor:zoom-in;max-width:100%}
+.fig-act{display:flex;gap:14px;margin-top:6px;font-size:var(--fs-caption)}
+.fig-act button,.fig-act a{display:inline-flex;align-items:center;gap:5px;color:var(--tx3);text-decoration:none;cursor:pointer}
+.fig-act button:hover,.fig-act a:hover{color:var(--tx)}
+.teo-body figure:target{outline:1.5px solid var(--accent);outline-offset:8px;border-radius:4px}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lightbox img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
+.glance{display:flex;gap:22px;align-items:center;margin:18px 0 8px;padding:16px 18px;border-radius:12px;background:var(--node)}
+.glance .g-fig{flex:none;width:200px}
+.glance .g-fig img{width:100%;height:auto;border-radius:6px;background:#fff;display:block}
+.glance .g-txt p{margin:0;font-size:var(--fs-body);line-height:1.6;color:var(--tx0)}
+@media (max-width:640px){.glance{flex-direction:column;align-items:stretch}.glance .g-fig{width:100%}}
