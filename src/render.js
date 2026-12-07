@@ -123,7 +123,7 @@ export function makeRenderer(ctx) {
       + coverImg(r)
       + `<div class="c-title">${F(r.title)}</div>`
       + `<div class="c-tags">${r.tags.map((t) => `<span class="c-tag">${esc(tagLabel(t))}</span>`).join("")}</div>`
-      + `<div class="c-bot"><span>${r.date}</span><span>${r.reproduced ? "Reproduced" : ""}</span></div></div>`
+      + `<div class="c-bot"><span>${r.date}</span></div></div>`
       + (r.brief ? `<div class="f-face f-back" style="background:${coverColor(r)}" aria-hidden="true"><div class="c-top"><span>MatPlay Journal</span><span>No.${r.num}</span></div><p class="c-brief">${F(continuing(r.brief))}</p><span class="c-read">Read more ${arrow}</span></div>` : "")
       + `</div></a>`;
   };
