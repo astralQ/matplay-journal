@@ -34,10 +34,69 @@
     const clear = document.getElementById("clear");
     const params = new URLSearchParams(location.search);
     if (q && params.get("q")) q.value = params.get("q");
+    // Each filter takes several values (a paper matching any of them); the chosen ones show as chips.
+    const chosen = new Map(sels.map((s) => [s, new Set()]));
+    const labelOf = (s, v) => [...s.options].find((o) => o.value === v)?.textContent || v;
     for (const s of sels) {
-      const v = params.get(s.dataset.filter);
-      if (v && [...s.options].some((o) => o.value === v)) s.value = v;
+      for (const v of params.getAll(s.dataset.filter)) if (v && [...s.options].some((o) => o.value === v)) chosen.get(s).add(v);
     }
+    const chips = document.getElementById("chips");
+    const dds = new Map();
+    const closeMulti = () => dds.forEach((d) => { d.wrap.classList.remove("open"); d.btn.setAttribute("aria-expanded", "false"); });
+    document.addEventListener("click", (e) => { for (const d of dds.values()) if (!d.wrap.contains(e.target)) { d.wrap.classList.remove("open"); d.btn.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMulti(); });
+    for (const s of sels) {
+      const wrap = document.createElement("div");
+      wrap.className = "dd multi";
+      const btn = document.createElement("button");
+      btn.type = "button"; btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-label", s.getAttribute("aria-label") || "");
+      const list = document.createElement("ul");
+      list.setAttribute("role", "listbox"); list.setAttribute("aria-multiselectable", "true");
+      for (const o of [...s.options].slice(1)) {
+        const li = document.createElement("li");
+        li.setAttribute("role", "option"); li.dataset.v = o.value; li.textContent = o.textContent;
+        list.appendChild(li);
+      }
+      btn.addEventListener("click", () => {
+        const was = wrap.classList.contains("open");
+        closeMulti();
+        if (!was) { wrap.classList.add("open"); btn.setAttribute("aria-expanded", "true"); }
+      });
+      list.addEventListener("click", (e) => {
+        const li = e.target.closest("li");
+        if (!li) return;
+        const set = chosen.get(s);
+        if (set.has(li.dataset.v)) set.delete(li.dataset.v); else set.add(li.dataset.v);
+        apply(true);
+      });
+      s.classList.add("dd-native"); s.tabIndex = -1; s.setAttribute("aria-hidden", "true");
+      s.after(wrap);
+      wrap.append(btn, list);
+      dds.set(s, { wrap, btn, list, all: s.options[0].textContent });
+    }
+    const paint = (searching) => {
+      let any = false;
+      if (chips) chips.textContent = "";
+      for (const [s, d] of dds) {
+        const vals = [...chosen.get(s)];
+        d.btn.textContent = !vals.length ? d.all : vals.length === 1 ? labelOf(s, vals[0]) : `${labelOf(s, vals[0])} +${vals.length - 1}`;
+        d.wrap.classList.toggle("on", vals.length > 0);
+        d.list.querySelectorAll("li").forEach((li) => li.setAttribute("aria-selected", String(chosen.get(s).has(li.dataset.v))));
+        for (const v of vals) {
+          any = true;
+          const c = document.createElement("button");
+          c.type = "button"; c.className = "chip"; c.setAttribute("aria-label", `Remove ${labelOf(s, v)}`);
+          c.innerHTML = `<span></span><i class="ti ti-x" aria-hidden="true"></i>`;
+          c.firstChild.textContent = labelOf(s, v);
+          c.addEventListener("click", () => { chosen.get(s).delete(v); apply(true); });
+          chips?.appendChild(c);
+        }
+      }
+      if (chips && clear && (any || searching)) chips.appendChild(clear);
+      if (chips) chips.hidden = !(any || searching);
+      return any;
+    };
     if (sortSel && [...sortSel.options].some((o) => o.value === params.get("sort"))) sortSel.value = params.get("sort");
     const order = () => {
       const k = sortSel?.value || "";
@@ -65,7 +124,11 @@
       const words = (q?.value || "").toLowerCase().split(/\s+/).filter(Boolean);
       const hits = cards.filter((c) => {
         const hay = c.dataset.hay || "";
-        return words.every((w) => hay.includes(w)) && sels.every((s) => !s.value || (c.dataset[s.dataset.filter] || "").split("|").includes(s.value));
+        if (!words.every((w) => hay.includes(w))) return false;
+        return sels.every((s) => {
+          const set = chosen.get(s);
+          return !set.size || (c.dataset[s.dataset.filter] || "").split("|").some((v) => set.has(v));
+        });
       });
       const n = hits.length;
       const pages = Math.max(1, Math.ceil(n / PAGE));
@@ -74,7 +137,8 @@
       for (const c of cards) c.hidden = !shown.has(c);
       if (count) count.textContent = n === cards.length ? `${n} papers` : `${n} of ${cards.length} papers`;
       if (empty) empty.hidden = n > 0;
-      if (clear) clear.hidden = !(words.length || sels.some((s) => s.value));
+      const any = paint(words.length > 0);
+      if (clear) clear.hidden = !(words.length || any);
       if (pager) {
         pager.hidden = pages < 2;
         const b = (label, p, o = {}) => `<button type="button" data-page="${p}"${o.on ? ' aria-current="page" class="on"' : ""}${o.off ? " disabled" : ""}${o.aria ? ` aria-label="${o.aria}"` : ""}>${label}</button>`;
@@ -89,7 +153,7 @@
       if (push) {
         const p = new URLSearchParams();
         if (q?.value.trim()) p.set("q", q.value.trim());
-        for (const s of sels) if (s.value) p.set(s.dataset.filter, s.value);
+        for (const s of sels) for (const v of chosen.get(s)) p.append(s.dataset.filter, v);
         if (sortSel?.value) p.set("sort", sortSel.value);
         if (page > 1) p.set("page", String(page));
         if (view === "list") p.set("view", "list");
@@ -106,9 +170,8 @@
     });
     document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view, true)));
     q?.addEventListener("input", () => apply(true));
-    sels.forEach((s) => s.addEventListener("change", () => apply(true)));
     sortSel?.addEventListener("change", () => { order(); apply(true); });
-    clear?.addEventListener("click", () => { if (q) q.value = ""; sels.forEach((s) => { s.value = ""; }); apply(true); });
+    clear?.addEventListener("click", () => { if (q) q.value = ""; chosen.forEach((set) => set.clear()); closeMulti(); apply(true); });
     setView(view, false);
     apply(false, false);
   }
@@ -187,7 +250,7 @@
   const closeAll = () => { if (open.cur) { open.cur.classList.remove("open"); open.cur.querySelector("button").setAttribute("aria-expanded", "false"); open.cur = null; } };
   document.addEventListener("click", (e) => { if (open.cur && !open.cur.contains(e.target)) closeAll(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
-  document.querySelectorAll(".tools select, .sortbar select, .lang-sel select").forEach((sel) => {
+  document.querySelectorAll(".tools select:not([data-filter]), .sortbar select, .lang-sel select").forEach((sel) => {
     const dd = document.createElement("div");
     dd.className = "dd";
     const btn = document.createElement("button");
