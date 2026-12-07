@@ -21,7 +21,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .nav a{padding:8px 12px;color:var(--tx2);text-decoration:none;font-size:var(--fs-body);border-radius:8px}
 .nav a:hover{color:var(--tx);background:var(--wash)}
 .nav a.on{color:var(--tx)}
-.theme{margin-left:auto;width:34px;height:34px;border-radius:8px;color:var(--tx2);display:inline-flex;align-items:center;justify-content:center;font-size:17px}
+.top-r{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.app-link{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 10px;border-radius:8px;color:var(--tx2);font-size:var(--fs-small)}
+.app-link:hover{color:var(--tx);background:var(--wash)}
+.theme{width:34px;height:34px;border-radius:8px;color:var(--tx2);display:inline-flex;align-items:center;justify-content:center;font-size:17px}
 .theme:hover{color:var(--tx);background:var(--wash)}
 .theme .ti-sun{display:none}html.light .theme .ti-sun{display:inline}html.light .theme .ti-moon{display:none}
 main{padding:0 0 72px}

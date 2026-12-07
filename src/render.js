@@ -155,7 +155,7 @@ ${head}<script>try{var t=localStorage.getItem("mpj-theme");if(t==="light")docume
 <body>
 <header class="top"><div class="wrap">
 ${nav === "papers" ? "" : '<a class="brand" href="/"><img src="/matplay-logo.png" alt="" width="36" height="36"><span><em>MatPlay</em> Journal</span></a>'}
-<button class="theme" type="button" data-theme-toggle aria-label="Light or dark theme"><i class="ti ti-moon"></i><i class="ti ti-sun"></i></button>
+<span class="top-r"><a class="app-link" href="${APP}">Open MatPlay <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><button class="theme" type="button" data-theme-toggle aria-label="Light or dark theme"><i class="ti ti-moon"></i><i class="ti ti-sun"></i></button></span>
 </div></header>
 <main><div class="wrap">
 ${body}

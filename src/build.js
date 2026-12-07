@@ -5,6 +5,7 @@ import { ROOT, loadConfig } from "./config.js";
 import { loadApp } from "./app.js";
 import { hashOf, publishedRecords } from "./published.js";
 import { LANG_ORDER, makeRenderer } from "./render.js";
+import { pathToFileURL } from "node:url";
 import { structureSvg } from "./structure.js";
 
 const write = (file, data) => {
@@ -36,8 +37,17 @@ export async function build({ appPath, now, out = path.join(ROOT, "dist"), confi
   // Covers, figures and PDFs of the published papers only.
   for (const r of records) {
     if (r.cover.kind === "structure") {
-      const svg = structureSvg(r.cover.structure);
-      if (svg) { const h = hashOf(svg); r.coverUrl = `/cover/${h}.svg`; put(r.coverUrl, svg); }
+      // Preferred: the still drawn with the app's own engine (scripts/render-covers.js), by content hash.
+      let png = null;
+      try {
+        const lib = await import(pathToFileURL(path.resolve(appPath, "web/lib/structure.ts")).href);
+        const cif = lib.withBoundaryImages && lib.structureToCIF(lib.withBoundaryImages(r.cover.structure).st);
+        const f = cif && path.join(ROOT, "assets", "covers", hashOf(cif).slice(0, 16) + ".png");
+        if (f && fs.existsSync(f)) png = fs.readFileSync(f);
+      } catch { /* fall back to the SVG drawing */ }
+      if (png) { r.coverUrl = `/cover/${hashOf(png)}.png`; put(r.coverUrl, png); }
+      const svg = png ? null : structureSvg(r.cover.structure);
+      if (png) { /* done */ } else if (svg) { const h = hashOf(svg); r.coverUrl = `/cover/${h}.svg`; put(r.coverUrl, svg); }
       else r.cover = { kind: "comp" };
     }
     for (const f of r.figs.values()) put(`fig/${f.hash}.png`, f.bytes);
