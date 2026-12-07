@@ -35,7 +35,8 @@ main{padding:0 0 72px}
 .teo-mast{display:flex;align-items:center;gap:12px;margin:6px 0 56px;flex-wrap:wrap}
 .teo-mast b{font-family:"Oswald",var(--font-sans);font-size:30px;font-weight:600;letter-spacing:.01em}
 .teo-mast b em{font-style:normal;color:var(--accent)}
-.teo-mast span{color:var(--mast);font-size:var(--fs-subhead);align-self:flex-end;padding-bottom:6px}
+.teo-mast .mast-t{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.teo-mast .mast-t span{color:var(--mast);font-size:var(--fs-subhead)}
 .strip{display:flex;flex-wrap:wrap;gap:6px 0;color:var(--tx3);font-size:var(--fs-small);letter-spacing:.02em;margin:0 0 26px}
 .strip span+span::before{content:"\00b7";margin:0 10px;color:var(--tx3)}
 .strip a{color:var(--tx2);text-decoration:none}.strip a:hover{color:var(--tx)}
