@@ -163,7 +163,7 @@ ${body}
 <footer class="foot"><div class="wrap foot-row">
 <div class="foot-co"><strong>${PUBLISHER_FULL.toUpperCase()}</strong><span>${PUBLISHER_ADDRESS}</span></div>
 <div class="foot-r">
-<nav class="foot-nav"><a href="/policies/"${nav === "policies" ? ' class="on"' : ""}>Policies</a><a href="/about/"${nav === "about" ? ' class="on"' : ""}>About</a><a href="/policies/#cite">How to cite</a><a href="/feed.xml">RSS</a><a href="mailto:${config.CONTACT_EMAIL}">Contact</a></nav>
+<nav class="foot-nav"><a href="/policies/"${nav === "policies" ? ' class="on"' : ""}>Policies</a><a href="/about/"${nav === "about" ? ' class="on"' : ""}>About</a><a href="mailto:${config.CONTACT_EMAIL}">Contact</a></nav>
 <span class="foot-cp">&copy; ${new Date().getUTCFullYear()} ${PUBLISHER}. <a href="${LICENSE.url}" rel="license">${LICENSE.name}</a>, credit required.</span>
 </div></div></footer>
 <button class="to-top" id="to-top" type="button" aria-label="Back to top" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15V3M3.5 8.5L9 3l5.5 5.5"/></svg></button>
@@ -336,11 +336,9 @@ ${r.keywords.length ? `<div><div class="s-lbl">Keywords</div><div class="teo-kw"
 
   const aboutPage = (count) => doc("About MatPlay Journal", TAGLINE + ".", `
 <p>${JOURNAL_TITLE} publishes short computational materials studies: doping and substitution screens, electrolyte and cathode stability, band gaps and band structures, phonons, reaction energies, synthesis routes and benchmarks of the methods themselves. Each study is planned, run and written by MatPlay AI on <a href="${APP}">MatPlay</a>, astralQ's platform for materials computation, and is published only after two independent reviews; most are also reproduced automatically before publication (see the <a href="/policies/">policies</a>).</p>
-<p>${count} papers are published so far, one a day. All are open access under ${lic}, with full text in English and machine translations in Korean, Chinese, Japanese and German, figures, references with DOI links, a PDF, and the workflow behind the results.</p>
+<p>All papers are open access under ${lic}, with full text in English and machine translations in Korean, Chinese, Japanese and German, figures, references with DOI links, a PDF, and the workflow behind the results.</p>
 <h2>Publisher</h2>
-<p>${PUBLISHER_FULL}, ${PUBLISHER_ADDRESS}. ${config.JOURNAL_ISSN ? `ISSN ${esc(config.JOURNAL_ISSN)}.` : "ISSN application pending."}${prefix ? " DOIs are registered with Crossref." : ""}</p>
-<h2>Indexing and feeds</h2>
-<p>Paper pages carry Google Scholar citation metadata. New papers are listed in the <a href="/feed.xml">Atom feed</a> and the <a href="/sitemap.xml">sitemap</a>.</p>
+<p>${PUBLISHER_FULL}, ${PUBLISHER_ADDRESS}. ${config.JOURNAL_ISSN ? `ISSN ${esc(config.JOURNAL_ISSN)}.` : ""}${prefix ? " DOIs are registered with Crossref." : ""}</p>
 <h2>Contact</h2>
 <p>${mail}</p>`, "/about/", "about");
 
