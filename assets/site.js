@@ -187,7 +187,7 @@
   const closeAll = () => { if (open.cur) { open.cur.classList.remove("open"); open.cur.querySelector("button").setAttribute("aria-expanded", "false"); open.cur = null; } };
   document.addEventListener("click", (e) => { if (open.cur && !open.cur.contains(e.target)) closeAll(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
-  document.querySelectorAll(".tools select, .lang-sel select").forEach((sel) => {
+  document.querySelectorAll(".tools select, .sortbar select, .lang-sel select").forEach((sel) => {
     const dd = document.createElement("div");
     dd.className = "dd";
     const btn = document.createElement("button");
