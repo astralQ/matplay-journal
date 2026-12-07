@@ -279,10 +279,9 @@ ${coverImg(r, "c-img", `background:${coverColor(r)};color:#fff`)}
 ${r.reproducible ? `<a class="mbtn primary" href="${esc(reproduce)}" target="_blank" rel="noopener"><i class="ti ti-player-play"></i>Reproduce in MatPlay<i class="ti ti-external-link ext"></i></a>` : ""}
 ${r.pdf ? `<a class="mbtn" href="/pdf/${r.pdf}.pdf" download="MatPlay-Journal-No${r.num}.pdf"><i class="ti ti-download"></i>PDF${tr ? ' <span style="opacity:.7">(English)</span>' : ""}</a>` : ""}
 <details class="cite"><summary><i class="ti ti-quote"></i>Cite<i class="ti ti-chevron-down chev"></i></summary><div class="cite-in">
-<p class="cite-note">Citing or reusing this paper requires credit to the source: ${PUBLISHER}, ${JOURNAL_TITLE}, the paper's number and its DOI or URL (${LICENSE.name}).</p>
+<p class="cite-note">Please credit the source when you cite or reuse this paper (${LICENSE.name}).</p>
 <div class="cite-h">Citation<button type="button" data-copy="cite-plain">Copy</button></div><pre class="plain" id="cite-plain">${esc(plainCite(r))}</pre>
-<div class="cite-h">BibTeX<button type="button" data-copy="cite-bib">Copy</button></div><pre id="cite-bib">${esc(bibtexOf(r))}</pre>
-<div class="cite-h">RIS<a href="/papers/${r.key}/cite.ris" download="MatPlay-Journal-No${r.num}.ris"><i class="ti ti-download"></i>Download</a></div>
+<div class="cite-dl">Download: <a href="/papers/${r.key}/cite.bib" download="MatPlay-Journal-No${r.num}.bib">BibTeX</a><a href="/papers/${r.key}/cite.ris" download="MatPlay-Journal-No${r.num}.ris">RIS</a></div>
 </div></details>
 ${r.reproducible ? `<p class="env">${esc(ENV_NOTE)}</p>` : ""}
 </div>

@@ -226,3 +226,7 @@ details.cite[open] summary .chev{transform:rotate(180deg)}
 .cite-note{margin:0 0 12px;color:var(--tx2);font-size:var(--fs-small);line-height:1.6}
 
 @media (min-width:1280px){.grid:not(.list){grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+.cite-dl{font-size:var(--fs-caption);color:var(--tx3)}
+.cite-dl a{color:var(--accent);text-decoration:none;margin-left:12px}
+.cite-dl a:hover{text-decoration:underline}

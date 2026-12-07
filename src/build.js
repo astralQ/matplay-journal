@@ -61,6 +61,7 @@ export async function build({ appPath, now, out = path.join(ROOT, "dist"), confi
       put(path.join(R.paperPath(r.key, lang), "index.html"), R.paperPage(r, lang, related)); pages++;
     }
     put(`papers/${r.key}/cite.ris`, R.risOf(r));
+    put(`papers/${r.key}/cite.bib`, R.bibtexOf(r));
   }
   put("policies/index.html", R.policiesPage()); pages++;
   put("about/index.html", R.aboutPage(records.length)); pages++;
@@ -74,6 +75,7 @@ export async function build({ appPath, now, out = path.join(ROOT, "dist"), confi
     "/cover/*", "  Cache-Control: public, max-age=31536000, immutable",
     "/pdf/*", "  Cache-Control: public, max-age=86400",
     "/papers/*/cite.ris", "  Content-Type: application/x-research-info-systems; charset=utf-8",
+    "/papers/*/cite.bib", "  Content-Type: application/x-bibtex; charset=utf-8",
     "/*", "  X-Content-Type-Options: nosniff", "  Referrer-Policy: strict-origin-when-cross-origin", "",
   ].join("\n"));
 
