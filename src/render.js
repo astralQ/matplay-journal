@@ -166,7 +166,7 @@ ${body}
 <div class="foot-co"><strong>${PUBLISHER_FULL.toUpperCase()}</strong><span>${PUBLISHER_ADDRESS}</span></div>
 <div class="foot-r">
 <nav class="foot-nav"><a href="/policies/"${nav === "policies" ? ' class="on"' : ""}>Policies</a></nav>
-<span class="foot-cp">Copyright &copy; ${new Date().getUTCFullYear()} astralQ Inc.</span>
+<span class="foot-cp">&copy; ${new Date().getUTCFullYear()} astralQ Inc. All rights reserved.</span>
 </div></div></footer>
 <button class="to-top" id="to-top" type="button" aria-label="Back to top" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15V3M3.5 8.5L9 3l5.5 5.5"/></svg></button>
 </body>
