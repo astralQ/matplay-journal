@@ -66,8 +66,9 @@ test("paper page: metadata, citation formats, credit, disclosure, links", async 
   assert.match(html, /Please credit the source when you cite or reuse this paper \(CC BY 4\.0\)/);
   assert.match(html, /href="\/papers\/72\/cite\.bib"/);
   assert.match(html, /href="\/papers\/72\/cite\.ris"/);
-  assert.match(html, /author {4}= \{\{astralQ\}\}/);
-  assert.match(html, /journal {3}= \{MatPlay Journal\}/);
+  const bib = read(out, "papers/72/cite.bib");
+  assert.match(bib, /author {4}= \{\{astralQ\}\}/);
+  assert.match(bib, /journal {3}= \{MatPlay Journal\}/);
   assert.doesNotMatch(html, /Scope of experiments.*workflow id|run id/i);
   const ris = read(out, "papers/72/cite.ris");
   assert.match(ris, /^TY {2}- JOUR\r\n/);
