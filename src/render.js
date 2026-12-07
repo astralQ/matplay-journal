@@ -106,7 +106,7 @@ export function makeRenderer(ctx) {
 
   const coverImg = (r, cls = "c-img", style = "") => {
     const c = r.cover;
-    const inner = c.kind === "structure" && r.coverUrl ? `<img src="${r.coverUrl}" alt="Crystal structure of ${esc(c.formula)}" loading="lazy">`
+    const inner = c.kind === "structure" && r.coverData ? `<img data-structure="${r.coverData}" alt="Crystal structure of ${esc(c.formula)}" hidden>`
       : c.kind === "fig" && r.figs.get(c.src) ? `<img class="c-fig" src="/fig/${r.figs.get(c.src).hash}.png" alt="" loading="lazy">`
       : c.kind === "diagram" ? diagramSvg(c.layout, r.comp)
       : `<span class="c-comp">${F(r.comp)}</span>`;

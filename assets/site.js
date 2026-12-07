@@ -234,3 +234,43 @@
     }
   });
 })();
+
+// Structure covers, drawn in the browser with 3Dmol exactly as the app draws its cover stills: one
+// hidden viewer (520x380), spheres 0.34 and sticks 0.12 in the app's element colours, the
+// three-quarter tilt (20 deg about x, then -30 about y), then a PNG in place of the box.
+(() => {
+  const boxes = [...document.querySelectorAll("img[data-structure]")];
+  if (!boxes.length) return;
+  const COL = __ELCOL__;
+  let viewerP = null, chain = Promise.resolve();
+  const viewer = () => viewerP || (viewerP = new Promise((res) => {
+    const sc = document.createElement("script");
+    sc.src = "https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js";
+    sc.onload = () => {
+      const host = document.createElement("div");
+      host.setAttribute("aria-hidden", "true");
+      Object.assign(host.style, { position: "fixed", left: "-10000px", top: "0", width: "520px", height: "380px", pointerEvents: "none" });
+      document.body.appendChild(host);
+      res(window.$3Dmol.createViewer(host, { backgroundColor: "white", backgroundAlpha: 0, antialias: true }));
+    };
+    sc.onerror = () => res(null);
+    document.head.appendChild(sc);
+  }));
+  const draw = (img) => (chain = chain.then(async () => {
+    const v = await viewer();
+    if (!v) return;
+    const d = await fetch(img.dataset.structure).then((r) => r.json()).catch(() => null);
+    if (!d) return;
+    v.clear();
+    v.addModel(d.cif, "cif");
+    const map = Object.fromEntries(d.els.map((e) => [e, COL[e] === undefined ? 0xc8c8c8 : COL[e]]));
+    v.setStyle({}, { sphere: { scale: 0.34, colorscheme: { prop: "elem", map } }, stick: { radius: 0.12, colorscheme: { prop: "elem", map } } });
+    v.zoomTo(); v.rotate(20, "x"); v.rotate(-30, "y"); v.zoomTo(); v.zoom(__ZOOM__);
+    v.render();
+    img.src = v.pngURI();
+    img.hidden = false;
+  }));
+  // The image is hidden until drawn, so its box (the cover area) is what comes into view.
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); draw(e.target.querySelector("img[data-structure]")); } }), { rootMargin: "300px" });
+  boxes.forEach((b) => io.observe(b.parentElement));
+})();

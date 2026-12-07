@@ -5,7 +5,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { LANGS } from "./app.js";
 import { hashOf, publishedKeys, publishedRecords } from "./published.js";
-import { structureSvg } from "./structure.js";
 import { doiSuffixOf } from "./doi.js";
 
 const TEXT = /\.(html|xml|txt|json|svg|js|css|ris|bib)$|^_headers$/;
@@ -28,7 +27,8 @@ export function checkGate({ app, now, dir }) {
   // What a published paper legitimately ships.
   const okFig = new Set(records.flatMap((r) => [...r.figs.values()].map((f) => f.hash)));
   const okPdf = new Set(records.map((r) => r.pdf).filter(Boolean));
-  const okCover = new Set(records.filter((r) => r.cover.kind === "structure").map((r) => { const s = structureSvg(r.cover.structure); return s ? hashOf(s) : ""; }));
+  const coverHash = (st) => { const d = app.coverData(st); return d ? hashOf(d) : ""; };
+  const okCover = new Set(records.filter((r) => r.cover.kind === "structure").map((r) => coverHash(r.cover.structure)));
 
   // Needles per unpublished paper.
   const needles = []; // { key, what, test(text, plainText) }
@@ -54,7 +54,7 @@ export function checkGate({ app, now, dir }) {
       if (!okFig.has(h)) addRe(key, `figure ${src}`, new RegExp(h));
     }
     const st = app.structures[key]?.structure;
-    if (st) { const s = structureSvg(st); const h = s && hashOf(s); if (h && !okCover.has(h)) addRe(key, "cover file", new RegExp(h)); }
+    if (st) { const h = coverHash(st); if (h && !okCover.has(h)) addRe(key, "cover file", new RegExp(h)); }
   }
   // Display numbers not yet reached.
   const order = app.catalog.PUBLISH_ORDER;
@@ -74,7 +74,7 @@ export function checkGate({ app, now, dir }) {
     if (pdf && !okPdf.has(pdf[1])) problems.push(`${rel}: PDF not of a published paper`);
     const fig = /^fig\/(.+)\.png$/.exec(rel);
     if (fig && !okFig.has(fig[1])) problems.push(`${rel}: figure not of a published paper`);
-    const cov = /^cover\/(.+)\.svg$/.exec(rel);
+    const cov = /^cover\/(.+)\.(?:svg|json|png)$/.exec(rel);
     if (cov && !okCover.has(cov[1])) problems.push(`${rel}: cover not of a published paper`);
     if (!TEXT.test(path.basename(f)) && !TEXT.test(f)) continue;
     const raw = fs.readFileSync(f, "utf8");

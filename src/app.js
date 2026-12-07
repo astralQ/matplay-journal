@@ -45,6 +45,7 @@ export async function loadApp(appRoot) {
     imp("journal/verification.js"), imp("journal/pdfs.js"), imp("journal/diagram.js"), imp("journal/formulaText.ts"),
     imp("retiredNodes.ts"), imp("journal/archive.ts"),
   ]);
+  const stLib = await imp("structure.ts");
   // Cover choices and colours as the app makes them (lib/journal/api.js, TeoView.tsx), read from
   // its source so the two stay in step.
   const apiSrc = fs.readFileSync(path.join(lib, "journal", "api.js"), "utf8");
@@ -73,6 +74,15 @@ export async function loadApp(appRoot) {
     favicon: path.join(web, "public", "matplay-square.png"),
     diagram,
     formulaText: formula.formulaText,
+    // A structure cover as the browser draws it with 3Dmol, exactly as the app's cover stills: the
+    // app's CIF (boundary images included) and the elements present.
+    coverData: (st) => {
+      if (!st) return null;
+      const cif = stLib.structureToCIF(stLib.withBoundaryImages(st).st);
+      if (!cif) return null;
+      const els = [...new Set((st.sites || []).flatMap((s) => (s.species || []).map((sp) => sp.element || "")).filter(Boolean))];
+      return JSON.stringify({ cif, els });
+    },
     isRetiredKind: retired.isRetiredKind,
     relatedPapers: archive.relatedPapers,
     look,
