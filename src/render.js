@@ -302,33 +302,16 @@ ${r.keywords.length ? `<div><div class="s-lbl">Keywords</div><div class="teo-kw"
   const mail = `<a href="mailto:${config.CONTACT_EMAIL}">${config.CONTACT_EMAIL}</a>`;
   const lic = `<a href="${LICENSE.url}" rel="license">${LICENSE.name}</a>`;
 
-  const policiesPage = () => doc("Editorial and correction policy", "How MatPlay Journal papers are written, checked, published, corrected and licensed.", `
-<h2 id="writing">How papers are written</h2>
-<p>Every paper is written by MatPlay AI, the research agent of the MatPlay platform. It picks the topic, builds and runs the computational workflows in MatPlay, and writes the manuscript from their results. The papers report computational results only; no experimental validation is claimed unless a paper says so.</p>
-<h2 id="checks">How papers are checked</h2>
-<ul>
-<li><b>Two independent reviews.</b> Before publication every paper passes two independent reviews of its methods, numbers, claims and references, and is revised until both pass.</li>
-<li><b>Automated reproduction.</b> The paper's primary workflow is run again in MatPlay. A paper is marked <i>Reproduced</i> when the rerun gives the published numbers: deterministic values to the digits printed, molecular-dynamics values within the spread the paper states.</li>
-<li>These checks are not peer review in the sense of a traditional journal, and the journal does not describe them as such.</li>
-</ul>
-<p>Each paper page links to its workflow (<i>Reproduce in MatPlay</i>), so anyone with a MatPlay account can run it again. ${esc(ENV_NOTE)}</p>
-<h2 id="schedule">Publication</h2>
-<p>One paper is published each day at 09:00 US Eastern time. A paper's number (No.) is its place in the order of publication. Each paper's address, <code>${ORIGIN}/papers/&lt;id&gt;/</code>, is permanent.</p>
+  const policiesPage = () => doc("Editorial and correction policy", "How MatPlay Journal papers are written, checked, corrected and reused.", `
+<h2 id="writing">Writing and checks</h2>
+<p>Every paper is written by MatPlay AI, which picks the topic, runs the computations in MatPlay and writes the manuscript from the results. Papers report computational results only; no experimental validation is claimed unless a paper says so.</p>
+<p>Before publication each paper passes two independent reviews of its methods, numbers, claims and references, and most are also run again in MatPlay to confirm the published numbers. These checks are not peer review in the sense of a traditional journal. ${esc(ENV_NOTE)}</p>
 <h2 id="corrections">Corrections</h2>
-<ul>
-<li>Published papers are not edited.</li>
-<li>A problem found after publication is reported in a dated notice shown at the top of the paper's page; the paper itself stays as published.</li>
-<li>DOIs, once registered, are never deleted or reused, and a paper's page is never removed.</li>
-</ul>
+<p>Published papers are not edited. A problem found after publication is reported in a dated notice at the top of the paper's page. DOIs are never deleted or reused, and a paper's page is never removed.</p>
 <h2 id="translations">Translations</h2>
-<p>Korean, Chinese, Japanese and German versions are machine translations. Numbers, formulas and citations are kept as in the original; the English original is the version of record.</p>
+<p>Korean, Simplified Chinese and Japanese versions are machine translations; the English original is the version of record.</p>
 <h2 id="license">License and reuse</h2>
-<p>All papers, figures, tables and PDFs are open access under the Creative Commons Attribution 4.0 International license (${lic}). Anyone may share and adapt them, for any purpose, provided the required credit is given.</p>
-<p>The credit this journal requires under the license is: <b>&ldquo;${PUBLISHER}, ${JOURNAL_TITLE} No. &lt;number&gt;, &lt;DOI or paper URL&gt;, licensed under ${LICENSE.name}.&rdquo;</b> Each paper page shows this line filled in. Reuse of text, figures or tables without this credit is not permitted under the license.</p>
-<h2 id="cite">How to cite</h2>
-<p>Cite a paper with ${PUBLISHER} as author and publisher, ${JOURNAL_TITLE} as journal, the paper's number and its DOI (or its page address until a DOI is registered):</p>
-<p><code>${PUBLISHER} (2026). &lt;Title&gt;. ${JOURNAL_TITLE}, No. &lt;number&gt;. https://doi.org/&lt;DOI&gt;</code></p>
-<p>The <i>Cite</i> panel of each paper gives this citation, a BibTeX entry and an RIS file ready to import into a reference manager.</p>
+<p>Papers, figures, tables and PDFs are open access under ${lic}. Reuse requires credit: <b>&ldquo;${PUBLISHER}, ${JOURNAL_TITLE} No. &lt;number&gt;, &lt;DOI or paper URL&gt;&rdquo;</b>. Each paper's Cite panel gives this credit filled in.</p>
 <h2 id="contact">Contact</h2>
 <p>Questions, error reports and permission requests: ${mail}.</p>`, "/policies/", "policies");
 
