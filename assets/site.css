@@ -212,7 +212,7 @@ details.cite[open] summary .chev{transform:rotate(180deg)}
 .grid.list .teo-cov{display:block;border-radius:0;perspective:none}
 .grid.list .teo-cov .f-in{transform:none!important;transition:none}
 .grid.list .f-back,.grid.list .c-img{display:none}
-.grid.list .teo-cov .f-face{min-height:0;height:auto;display:grid;grid-template-columns:64px minmax(0,1fr) minmax(180px,300px) 92px 96px;align-items:center;gap:6px 18px;padding:14px 8px;border:0;border-bottom:0.5px solid var(--line);border-radius:0;background:transparent;box-shadow:none;color:var(--tx)}
+.grid.list .teo-cov .f-face{min-height:0;height:auto;display:grid;grid-template-columns:64px minmax(0,1fr) minmax(180px,300px) 92px 96px;align-items:center;gap:6px 18px;padding:14px 8px;border:0;border-bottom:0.5px solid var(--line);border-radius:0;background:transparent!important;box-shadow:none;color:var(--tx)}
 .grid.list .teo-cov .f-face::after{display:none}
 .grid.list .teo-cov:hover .f-face{background:var(--wash)}
 .grid.list .c-top{display:block;opacity:1;color:var(--tx3)}
