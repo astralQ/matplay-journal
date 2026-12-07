@@ -41,12 +41,9 @@ export function makeRenderer(ctx) {
   const Rich = (s) => refParts(s).map((p) => (p.doi ? `<a href="https://doi.org/${esc(p.doi)}" rel="noopener">https://doi.org/${esc(p.doi)}</a>` : F(p.text))).join("");
   const tagLabel = (t) => "#" + String(t.name).split(/[^\p{L}\p{N}]+/u).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join("");
   const tagHref = (t) => `/?${t.group === "node" ? "node" : t.group}=${encodeURIComponent(t.name)}`;
-  // Muted tones of one saturation and lightness, spread across the colour wheel.
-  const HUES = [214, 160, 28, 350, 268, 190, 96, 14];
-  const coverColor = (r) => {
-    const h = HUES[(Number(r.num) - 1) % HUES.length];
-    return `linear-gradient(160deg,hsl(${h} 34% 31%),hsl(${h} 36% 20%))`;
-  };
+  // The app's cover colours (lighter muted set, by displayed number), so a card looks the same here and in the app.
+  const COVER_SET = ["#5E86A6", "#4F8C86", "#A8705A", "#7F8A55", "#6A78AE", "#A88A50", "#8A7299", "#62905E", "#A0667E", "#4E8AA0"];
+  const coverColor = (r) => COVER_SET[(Number(r.num) - 1) % COVER_SET.length];
   const paperPath = (key, lang = "en") => `/papers/${key}/${lang === "en" ? "" : lang + "/"}`;
   const doiOfRec = (r) => doiOf(r.key, prefix);
   const linkOf = (r) => (doiOfRec(r) ? `https://doi.org/${doiOfRec(r)}` : landingUrlOf(r.key, ORIGIN));
