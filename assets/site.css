@@ -223,3 +223,5 @@ details.cite[open] summary .chev{transform:rotate(180deg)}
 @media (max-width:760px){.teo-mast+.strip{margin-left:0}}
 
 .cite-note{margin:0 0 12px;color:var(--tx2);font-size:var(--fs-small);line-height:1.6}
+
+@media (min-width:1280px){.grid:not(.list){grid-template-columns:repeat(5,minmax(0,1fr))}}
