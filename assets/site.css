@@ -194,7 +194,7 @@ details.cite[open] summary .chev{transform:rotate(180deg)}
 @media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
 
-.teo-mast .mast-logo{width:56px;height:56px;align-self:center;margin-right:2px}
+.teo-mast .mast-logo{width:56px;height:56px;align-self:center;position:relative;top:-5px;margin-right:2px}
 
 /* View toggle, pagination, list view */
 .views{display:inline-flex;gap:2px;margin-left:0}
