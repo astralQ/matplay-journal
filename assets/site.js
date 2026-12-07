@@ -90,7 +90,7 @@
       if (!t || t.disabled) return;
       page = Number(t.dataset.page);
       apply(true, false);
-      grid.scrollIntoView({ block: "start" });
+      window.scrollTo(0, 0);
     });
     document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view, true)));
     q?.addEventListener("input", () => apply(true));
