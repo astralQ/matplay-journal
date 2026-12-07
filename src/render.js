@@ -189,7 +189,7 @@ ${sel("track", "All tracks", tracks)}
 <label class="teo-search"><i class="ti ti-search"></i><input id="q" type="search" placeholder="Search papers" aria-label="Search papers" autocomplete="off"></label>
 <span class="views" role="group" aria-label="View"><button type="button" data-view="grid" aria-label="Card view" title="Card view"><i class="ti ti-layout-grid"></i></button><button type="button" data-view="list" aria-label="List view" title="List view"><i class="ti ti-list"></i></button></span>
 </div>
-<div class="sortbar"><div class="chips" id="chips" hidden></div><select id="sort" aria-label="Sort by"><option value="">Newest first</option><option value="old">Oldest first</option><option value="title">Title (A–Z)</option></select></div>
+<div class="sortbar"><div class="chips" id="chips" hidden></div><span class="sort-l">Sort by</span><select id="sort" aria-label="Sort by"><option value="">Newest first</option><option value="old">Oldest first</option><option value="title">Title (A–Z)</option></select></div>
 <div class="grid" id="papers">
 ${records.map(card).join("\n")}
 </div>

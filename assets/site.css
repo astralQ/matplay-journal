@@ -42,7 +42,8 @@ main{padding:0 0 40px;flex:1 0 auto}
 .strip a{color:var(--tx2);text-decoration:none}.strip a:hover{color:var(--tx)}
 .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
 .sortbar{display:flex;align-items:center;gap:12px;margin:0 0 14px}
-.sortbar>.dd{margin-left:auto}
+.sortbar .dd>button{background:transparent;padding:0 4px 0 6px}
+.sortbar .sort-l{margin-left:auto;color:var(--tx3);font-size:var(--fs-small);white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
 .chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px 0 12px;border-radius:14px;background:var(--accent-soft);color:var(--tx);font:inherit;font-size:var(--fs-small);cursor:pointer}
 .chip i{font-size:13px;opacity:.65}.chip:hover i{opacity:1}
