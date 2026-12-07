@@ -35,7 +35,7 @@ main{padding:0 0 72px}
 .teo-mast{display:flex;align-items:center;gap:12px;margin:6px 0 56px;flex-wrap:wrap}
 .teo-mast b{font-family:"Oswald",var(--font-sans);font-size:30px;font-weight:600;letter-spacing:.01em}
 .teo-mast b em{font-style:normal;color:var(--accent)}
-.teo-mast span{color:var(--mast);font-size:var(--fs-subhead)}
+.teo-mast span{color:var(--mast);font-size:var(--fs-subhead);align-self:flex-end;padding-bottom:6px}
 .strip{display:flex;flex-wrap:wrap;gap:6px 0;color:var(--tx3);font-size:var(--fs-small);letter-spacing:.02em;margin:0 0 26px}
 .strip span+span::before{content:"\00b7";margin:0 10px;color:var(--tx3)}
 .strip a{color:var(--tx2);text-decoration:none}.strip a:hover{color:var(--tx)}
@@ -80,7 +80,7 @@ main{padding:0 0 72px}
 .teo-cov .c-title{font-size:var(--fs-value);font-weight:600;line-height:1.38;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:14px}
 .teo-cov .c-tags{display:flex;gap:4px 10px;flex-wrap:wrap;margin-top:auto}
 .teo-cov .c-tag{font-size:var(--fs-small);color:rgba(255,255,255,.72)}
-.teo-cov .c-bot{display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-caption);letter-spacing:.04em;opacity:.88;border-top:1px solid rgba(255,255,255,.3);padding-top:9px}
+.teo-cov .c-bot{display:flex;justify-content:flex-end;align-items:center;font-size:var(--fs-caption);letter-spacing:.04em;opacity:.88;border-top:1px solid rgba(255,255,255,.3);padding-top:9px}
 .teo-cov .c-brief{margin:6px 0 0;font-size:var(--fs-subhead);line-height:1.65;display:-webkit-box;-webkit-line-clamp:10;-webkit-box-orient:vertical;overflow:hidden}
 .teo-cov .c-read{align-self:flex-end;display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-small);margin-top:auto;color:rgba(255,255,255,.7)}
 
@@ -211,7 +211,7 @@ details.cite[open] summary .chev{transform:rotate(180deg)}
 .grid.list{display:block;border-top:0.5px solid var(--line)}
 .grid.list .teo-cov{display:block;border-radius:0;perspective:none}
 .grid.list .teo-cov .f-in{transform:none!important;transition:none}
-.grid.list .f-back,.grid.list .c-img,.grid.list .c-top span:first-child{display:inline}
+.grid.list .f-back,.grid.list .c-img{display:none}
 .grid.list .teo-cov .f-face{min-height:0;height:auto;display:grid;grid-template-columns:64px minmax(0,1fr) minmax(180px,300px) 92px 96px;align-items:center;gap:6px 18px;padding:14px 8px;border:0;border-bottom:0.5px solid var(--line);border-radius:0;background:transparent;box-shadow:none;color:var(--tx)}
 .grid.list .teo-cov .f-face::after{display:none}
 .grid.list .teo-cov:hover .f-face{background:var(--wash)}
