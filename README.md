@@ -41,13 +41,17 @@ Published papers are not edited. A dated notice goes in `notices.json`: `{ "<key
 
 ## Deploy
 
-Cloudflare Worker `matplay-journal` with static assets (`wrangler.jsonc`, assets from `dist/`, 404 page, custom domain `matplay-journal.astralq.com`):
+Cloudflare Worker `matplay-journal` with static assets (`wrangler.jsonc`, assets from `dist/`, 404 page, custom domain `matplay-journal.astralq.com`). `worker/index.js` runs only for `/api/*`:
 
 ```sh
 npm run build -- --app <app path> && npm run check-gate -- --app <app path> && npx wrangler deploy
 ```
 
 The daily job lives in the app repository: copy `ci/journal-site.yml` to its `.github/workflows/`. It runs at 09:05 US Eastern (two UTC crons and a time check) and on manual dispatch, checks out the app (main) and this repository, builds, runs the gate check and the tests, deploys with `wrangler deploy` (secret `CLOUDFLARE_API_TOKEN`) and runs the Crossref deposit (secrets `CROSSREF_USERNAME`, `CROSSREF_PASSWORD`).
+
+## Analytics
+
+Each page load sends an anonymous page view to `POST /api/track` (`assets/site.js`), the same design as the astralQ marketing site's tracker: a random session id in localStorage that rotates after 60 minutes, the path, the referrer, the device class and the time on page; Cloudflare adds country, region and city. No cookies, no IP. A browser refresh is not counted. The Worker writes the view to the shared web-analytics D1 store (`page_views`, binding `ANALYTICS_DB`) tagged with the host `matplay-journal.astralq.com`; the astralQ analytics dashboard shows it on its Journal tab.
 
 ## License
 

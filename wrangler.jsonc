@@ -1,11 +1,20 @@
 // Cloudflare Worker serving the built site (dist/) as static assets. Build first: npm run build.
+// worker/index.js handles /api/* only (the page-view beacon); everything else is a static file.
 {
   "name": "matplay-journal",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   },
+  // Shared web-analytics store of the astralQ sites (also bound by the marketing site's Worker).
+  // Journal views are tagged with the host matplay-journal.astralq.com.
+  "d1_databases": [
+    { "binding": "ANALYTICS_DB", "database_name": "astralq-web-analytics", "database_id": "f481700d-ee63-4dfa-bfb9-fd7c1466ca38" }
+  ],
   "routes": [{ "pattern": "matplay-journal.astralq.com", "custom_domain": true }]
 }
