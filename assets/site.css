@@ -5,7 +5,7 @@
 html.light{--bg:#FFFFFF;--panel:#FFFFFF;--node:#FFFFFF;--node2:#F4F4F4;--line:rgba(0,0,0,.14);--line2:rgba(0,0,0,.07);--tx:#111111;--tx0:rgba(0,0,0,.86);--tx2:#555555;--tx3:#737373;--edge:rgba(0,0,0,.32);--accent:#8E6F8F;--accent-soft:#F1EAF1;--wash:rgba(0,0,0,.03);--mast:rgba(0,0,0,.7);color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font-family:var(--font-sans);font-size:var(--fs-body);line-height:1.5}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font-family:var(--font-sans);font-size:var(--fs-body);line-height:1.5}
 a{color:inherit}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:inherit}
 .wrap{max-width:1680px;margin:0 auto;padding:0 32px}
@@ -13,7 +13,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 /* Site bar */
 .top{background:transparent}
-.top .wrap{display:flex;align-items:center;gap:22px;height:52px;padding-top:8px;box-sizing:border-box}
+.top .wrap{display:flex;align-items:center;gap:22px;height:68px;padding-top:22px;box-sizing:border-box}
 .brand{display:inline-flex;align-items:center;gap:10px;font-family:"Oswald",var(--font-sans);font-size:26px;font-weight:600;letter-spacing:.01em;text-decoration:none;color:var(--tx)}
 .brand img{height:36px;width:36px;display:block}
 .brand em{font-style:normal;color:var(--accent)}
@@ -27,7 +27,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .theme{width:34px;height:34px;border-radius:8px;color:var(--tx2);display:inline-flex;align-items:center;justify-content:center;font-size:17px}
 .theme:hover{color:var(--tx);background:var(--wash)}
 .theme .ti-sun{display:none}html.light .theme .ti-sun{display:inline}html.light .theme .ti-moon{display:none}
-main{padding:0 0 72px}
+main{padding:0 0 72px;flex:1 0 auto}
 .foot{border-top:0.5px solid var(--line);color:var(--tx3);font-size:var(--fs-small);padding:22px 0 30px;line-height:1.7}
 .foot a{color:var(--tx2)}
 
