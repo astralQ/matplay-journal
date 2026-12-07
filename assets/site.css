@@ -65,7 +65,7 @@ main{padding:0 0 72px}
 .teo-cov.on .f-back,.teo-cov.flips:focus-visible .f-back{opacity:1}.teo-cov.on .f-front,.teo-cov.flips:focus-visible .f-front{opacity:0}}
 .teo-cov .f-face::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1.2px,transparent 1.3px);background-size:13px 13px;-webkit-mask-image:linear-gradient(160deg,#000 0%,transparent 40%);mask-image:linear-gradient(160deg,#000 0%,transparent 40%);pointer-events:none}
 .teo-cov .f-face>*{position:relative;z-index:1}
-.teo-cov .c-top{display:flex;justify-content:space-between;font-size:var(--fs-caption);letter-spacing:.06em;opacity:.9}
+.teo-cov .c-top{display:flex;justify-content:flex-end;font-size:var(--fs-caption);letter-spacing:.06em;opacity:.9}
 .c-img{height:220px;border-radius:6px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .c-img img{width:100%;height:100%;object-fit:contain}
 .c-img img.c-fig{border-radius:4px;filter:invert(1) hue-rotate(180deg) brightness(1.15);opacity:.78}
@@ -211,7 +211,7 @@ details.cite[open] summary .chev{transform:rotate(180deg)}
 .grid.list{display:block;border-top:0.5px solid var(--line)}
 .grid.list .teo-cov{display:block;border-radius:0;perspective:none}
 .grid.list .teo-cov .f-in{transform:none!important;transition:none}
-.grid.list .f-back,.grid.list .c-img,.grid.list .c-top span:first-child{display:none}
+.grid.list .f-back,.grid.list .c-img,.grid.list .c-top span:first-child{display:inline}
 .grid.list .teo-cov .f-face{min-height:0;height:auto;display:grid;grid-template-columns:64px minmax(0,1fr) minmax(180px,300px) 92px 96px;align-items:center;gap:6px 18px;padding:14px 8px;border:0;border-bottom:0.5px solid var(--line);border-radius:0;background:transparent;box-shadow:none;color:var(--tx)}
 .grid.list .teo-cov .f-face::after{display:none}
 .grid.list .teo-cov:hover .f-face{background:var(--wash)}

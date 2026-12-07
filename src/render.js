@@ -119,12 +119,12 @@ export function makeRenderer(ctx) {
     const hay = [r.title, ...Object.values(r.translations).map((t) => t.title), r.comp, r.num, `no.${r.num}`, ...r.tags.map((t) => t.name), ...r.keywords, r.brief].join(" ").toLowerCase();
     return `<a class="teo-cov${r.brief ? " flips" : ""}" href="${paperPath(r.key)}" data-hay="${esc(hay)}" data-field="${esc(of("field"))}" data-material="${esc(of("material"))}" data-node="${esc(of("node"))}" data-track="${esc(r.track || "")}" data-langs="${LANG_ORDER.filter((l) => l !== "en" && r.translations[l]).join(" ")}">`
       + `<div class="f-in"><div class="f-face f-front" style="background:${coverColor(r)}">`
-      + `<div class="c-top"><span>MatPlay Journal</span><span>No.${r.num}</span></div>`
+      + `<div class="c-top"><span>No.${r.num}</span></div>`
       + coverImg(r)
       + `<div class="c-title">${F(r.title)}</div>`
       + `<div class="c-tags">${r.tags.map((t) => `<span class="c-tag">${esc(tagLabel(t))}</span>`).join("")}</div>`
       + `<div class="c-bot"><span>${r.date}</span></div></div>`
-      + (r.brief ? `<div class="f-face f-back" style="background:${coverColor(r)}" aria-hidden="true"><div class="c-top"><span>MatPlay Journal</span><span>No.${r.num}</span></div><p class="c-brief">${F(continuing(r.brief))}</p><span class="c-read">Read more ${arrow}</span></div>` : "")
+      + (r.brief ? `<div class="f-face f-back" style="background:${coverColor(r)}" aria-hidden="true"><div class="c-top"><span>No.${r.num}</span></div><p class="c-brief">${F(continuing(r.brief))}</p><span class="c-read">Read more ${arrow}</span></div>` : "")
       + `</div></a>`;
   };
 
