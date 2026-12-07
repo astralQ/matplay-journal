@@ -119,7 +119,7 @@ export function makeRenderer(ctx) {
   const card = (r) => {
         const of = (g) => r.tags.filter((t) => t.group === g).map((t) => t.name).join("|");
     const hay = [r.title, ...Object.values(r.translations).map((t) => t.title), r.comp, r.num, `no.${r.num}`, ...r.tags.map((t) => t.name), ...r.keywords, r.brief].join(" ").toLowerCase();
-    return `<a class="teo-cov${r.brief ? " flips" : ""}" href="${paperPath(r.key)}" data-hay="${esc(hay)}" data-field="${esc(of("field"))}" data-material="${esc(of("material"))}" data-node="${esc(of("node"))}" data-track="${esc(r.track || "")}" data-langs="${LANG_ORDER.filter((l) => l !== "en" && r.translations[l]).join(" ")}">`
+    return `<a class="teo-cov${r.brief ? " flips" : ""}" href="${paperPath(r.key)}" data-hay="${esc(hay)}" data-field="${esc(of("field"))}" data-material="${esc(of("material"))}" data-node="${esc(of("node"))}" data-track="${esc(r.track || "")}" data-num="${Number(r.num)}" data-title="${esc(String(r.title).replace(/<[^>]+>/g, "").toLowerCase())}" data-langs="${LANG_ORDER.filter((l) => l !== "en" && r.translations[l]).join(" ")}">`
       + `<div class="f-in"><div class="f-face f-front" style="background:${coverColor(r)}">`
       + `<div class="c-top"><span>No.${r.num}</span></div>`
       + coverImg(r)
@@ -186,6 +186,7 @@ ${sel("material", "All materials", uniq("material"))}
 ${sel("node", "All calculations", uniq("node"))}
 ${sel("track", "All tracks", tracks)}
 <button class="clear" id="clear" type="button" hidden>Clear</button>
+<select id="sort" aria-label="Sort by"><option value="">Newest first</option><option value="old">Oldest first</option><option value="title">Title (A–Z)</option></select>
 <label class="teo-search"><i class="ti ti-search"></i><input id="q" type="search" placeholder="Search papers" aria-label="Search papers" autocomplete="off"></label>
 <span class="views" role="group" aria-label="View"><button type="button" data-view="grid" aria-label="Card view" title="Card view"><i class="ti ti-layout-grid"></i></button><button type="button" data-view="list" aria-label="List view" title="List view"><i class="ti ti-list"></i></button></span>
 </div>

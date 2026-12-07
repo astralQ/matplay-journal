@@ -24,7 +24,9 @@
   // Search and filters (the list is in the page; nothing is fetched).
   const grid = document.getElementById("papers");
   if (grid) {
-    const cards = [...grid.querySelectorAll(".teo-cov")];
+    let cards = [...grid.querySelectorAll(".teo-cov")];
+    const base = cards.slice();
+    const sortSel = document.getElementById("sort");
     const q = document.getElementById("q");
     const sels = [...document.querySelectorAll("select[data-filter]")];
     const count = document.getElementById("count");
@@ -36,6 +38,15 @@
       const v = params.get(s.dataset.filter);
       if (v && [...s.options].some((o) => o.value === v)) s.value = v;
     }
+    if (sortSel && [...sortSel.options].some((o) => o.value === params.get("sort"))) sortSel.value = params.get("sort");
+    const order = () => {
+      const k = sortSel?.value || "";
+      cards = base.slice();
+      if (k === "old") cards.reverse();
+      else if (k === "title") cards.sort((a, b) => (a.dataset.title || "").localeCompare(b.dataset.title || ""));
+      grid.append(...cards);
+    };
+    order();
     const PAGE = 25; // five rows of five cards
     const pager = document.getElementById("pager");
     let page = Math.max(1, parseInt(params.get("page") || "1", 10) || 1);
@@ -79,6 +90,7 @@
         const p = new URLSearchParams();
         if (q?.value.trim()) p.set("q", q.value.trim());
         for (const s of sels) if (s.value) p.set(s.dataset.filter, s.value);
+        if (sortSel?.value) p.set("sort", sortSel.value);
         if (page > 1) p.set("page", String(page));
         if (view === "list") p.set("view", "list");
         const qs = p.toString();
@@ -95,6 +107,7 @@
     document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view, true)));
     q?.addEventListener("input", () => apply(true));
     sels.forEach((s) => s.addEventListener("change", () => apply(true)));
+    sortSel?.addEventListener("change", () => { order(); apply(true); });
     clear?.addEventListener("click", () => { if (q) q.value = ""; sels.forEach((s) => { s.value = ""; }); apply(true); });
     setView(view, false);
     apply(false, false);

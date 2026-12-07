@@ -95,18 +95,18 @@ main{padding:0 0 40px;flex:1 0 auto}
 .badge.rep{color:var(--tx)}
 .teo-meta{margin-bottom:12px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:var(--fs-caption);color:var(--tx3);letter-spacing:.04em}
 .teo-meta b{color:var(--accent);font-weight:600}
-.teo-det h1{font-size:26px;line-height:1.38;margin:0 0 14px;font-weight:600;max-width:960px}
+.teo-det h1{font-size:26px;line-height:1.38;margin:0 0 14px;font-weight:600}
 .byline{font-size:var(--fs-subhead);color:var(--tx0);margin:0 0 6px}
 .doi{font-size:var(--fs-small);color:var(--tx2);margin:0 0 14px}
 .doi a{color:var(--accent);text-decoration:none}.doi a:hover{text-decoration:underline}
-.teo-status{font-size:var(--fs-small);color:var(--tx3);margin:0 0 18px;max-width:860px;line-height:1.6}
+.teo-status{font-size:var(--fs-small);color:var(--tx3);margin:0 0 18px;line-height:1.6}
 .teo-status b{color:var(--tx2);font-weight:600}
-.teo-mt{display:flex;align-items:center;gap:8px;font-size:var(--fs-small);color:var(--tx0);background:var(--node2);border:0.5px solid var(--line);border-radius:8px;padding:8px 12px;margin:0 0 20px;max-width:860px}
-.notice{border:0.5px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:10px 14px;margin:0 0 20px;max-width:860px;font-size:var(--fs-small);line-height:1.6}
+.teo-mt{display:flex;align-items:center;gap:8px;font-size:var(--fs-small);color:var(--tx0);background:var(--node2);border:0.5px solid var(--line);border-radius:8px;padding:8px 12px;margin:0 0 20px}
+.notice{border:0.5px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:10px 14px;margin:0 0 20px;font-size:var(--fs-small);line-height:1.6}
 .teo-dtags{display:flex;gap:4px 12px;flex-wrap:wrap;margin:0 0 30px}
 .teo-hash{font-size:var(--fs-small);color:var(--tx3);text-decoration:none}
 .teo-hash:hover{color:var(--tx)}
-.teo-body{max-width:860px;line-height:1.75;color:var(--tx0);font-size:var(--fs-subhead)}
+.teo-body{line-height:1.75;color:var(--tx0);font-size:var(--fs-subhead)}
 .teo-body section{scroll-margin-top:16px}
 .teo-body h2{font-size:var(--fs-value);font-weight:600;margin:38px 0 14px;color:var(--tx);padding-top:22px;border-top:0.5px solid var(--line)}
 .teo-body section:first-child h2{margin-top:0;padding-top:0;border-top:0}
