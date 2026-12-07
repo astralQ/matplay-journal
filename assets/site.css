@@ -285,3 +285,10 @@ details.cite[open] summary .chev{transform:rotate(180deg)}
 .glance .g-txt p{margin:0;font-size:var(--fs-body);line-height:1.6;color:var(--tx0)}
 @media (max-width:640px){.glance{flex-direction:column;align-items:stretch}.glance .g-fig{width:100%}}
 .doc b{font-weight:400;color:var(--tx)}
+
+/* Versions */
+.vers{margin:6px 0 14px;font-size:var(--fs-small);color:var(--tx2);line-height:1.6}
+.vers b{color:var(--tx);font-weight:500}
+.vers-list{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--tx3);margin-top:2px}
+.vers-list a{color:var(--accent);text-decoration:none}
+.vers-list .on{color:var(--tx)}

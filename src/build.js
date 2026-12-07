@@ -60,7 +60,9 @@ export async function build({ appPath, now, out = path.join(ROOT, "dist"), confi
 
   const noticesFile = path.join(ROOT, "notices.json");
   const notices = fs.existsSync(noticesFile) ? JSON.parse(fs.readFileSync(noticesFile, "utf8")) : {};
-  const R = makeRenderer({ formulaText: app.formulaText, diagram: app.diagram, config, look: app.look, assets, notices });
+  const versionsFile = path.join(ROOT, "versions.json");
+  const versions = fs.existsSync(versionsFile) ? JSON.parse(fs.readFileSync(versionsFile, "utf8")) : {};
+  const R = makeRenderer({ formulaText: app.formulaText, diagram: app.diagram, config, look: app.look, assets, notices, versions });
 
   put("index.html", R.indexPage(records)); pages++;
   const slim = records.map((r) => ({ no: r.key, num: r.num, date: r.date, tags: r.tags }));

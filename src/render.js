@@ -53,7 +53,9 @@ export function makeRenderer(ctx) {
   // ---- Citations ----
   /** "Reuse and citation must credit: ..." (CC BY 4.0 attribution as the journal specifies it). */
   const creditOf = (r) => `Reuse and citation must credit: ${PUBLISHER}, ${JOURNAL_TITLE} No. ${r.num}, ${linkOf(r)}, licensed under ${LICENSE.name}.`;
-  const plainCite = (r) => `${PUBLISHER} (${year(r)}). ${r.title}. ${JOURNAL_TITLE}, No. ${r.num}. ${linkOf(r)}`;
+  const verList = (r) => (ctx.versions?.[r.key] || []).slice().sort((a, b) => a.version - b.version);
+  const verOf = (r) => verList(r).reduce((a, v) => Math.max(a, v.version), 1);
+  const plainCite = (r) => `${PUBLISHER} (${year(r)}). ${r.title}. ${JOURNAL_TITLE}, No. ${r.num}${verOf(r) > 1 ? `, Version ${verOf(r)}` : ""}. ${linkOf(r)}`;
   const bib = (s) => String(s).replace(/([&%$#_])/g, "\\$1").replace(/[{}]/g, "");
   const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
   const bibtexOf = (r) => [
@@ -273,9 +275,12 @@ ${records.map(card).join("\n")}
       
     ].join("");
     const notices = (ctx.notices[r.key] || []).map((n) => `<div class="notice"><b>Notice, ${esc(n.date)}.</b> ${F(n.text)}</div>`).join("");
+    const vl = verList(r);
+    const cur = verOf(r);
+    const versionBlock = cur > 1 ? `<div class="vers"><div><b>Version ${cur}</b> &middot; ${esc(vl[vl.length - 1].date)}${vl[vl.length - 1].summary ? ` &mdash; ${F(vl[vl.length - 1].summary)}` : ""}</div>${vl.length > 1 ? `<div class="vers-list">Earlier changes: ${vl.slice(0, -1).map((v) => `<span>v${v.version} (${esc(v.date)})${v.summary ? ": " + F(v.summary) : ""}</span>`).join("")}</div>` : ""}</div>` : "";
     const main = `<div class="badges">${badges}</div>
 <div class="teo-meta"><b>MATPLAY JOURNAL</b><span>No.${r.num}</span><span>Published ${r.date}</span></div>
-<h1>${F(shown.title)}</h1>
+${versionBlock}<h1>${F(shown.title)}</h1>
 <p class="byline">${PUBLISHER} <span style="color:var(--tx3)">(organization)</span> &middot; ${JOURNAL_TITLE} No.${r.num}</p>
 ${doi ? `<p class="doi">DOI <a href="https://doi.org/${esc(doi)}">https://doi.org/${esc(doi)}</a></p>` : ""}
 <p class="teo-status"><b>${esc(disclosureOf(r))}</b> Computational results; no experimental validation.</p>
@@ -321,7 +326,7 @@ ${r.keywords.length ? `<div><div class="s-lbl">Keywords</div><div class="teo-kw"
 <p>Every paper is written by MatPlay AI, which picks the topic, runs the computations in MatPlay and writes the manuscript from the results. Papers report computational results only; no experimental validation is claimed unless a paper says so.</p>
 <p>Before publication each paper passes two independent reviews of its methods, numbers, claims and references, and most are also run again in MatPlay to confirm the published numbers. These checks are not peer review in the sense of a traditional journal.</p>
 <h2 id="corrections">Corrections</h2>
-<p>Published papers are not edited. A problem found after publication is reported in a dated notice at the top of the paper's page. DOIs are never deleted or reused, and a paper's page is never removed.</p>
+<p>Published papers are not edited. An error found after publication is reported in a dated notice at the top of the paper's page. A change of content is issued as a new version: the paper's page shows the current version with a short summary of what changed, and every earlier version stays available at its own address. A paper keeps one DOI and one address; DOIs are never deleted or reused, and a paper's page is never removed.</p>
 <h2 id="license">License and reuse</h2>
 <p>Papers, figures, tables and PDFs are open access under ${lic}. Reuse requires credit: <b>&ldquo;${PUBLISHER}, ${JOURNAL_TITLE} No. &lt;number&gt;, &lt;DOI or paper URL&gt;&rdquo;</b>. Each paper's Cite panel gives this credit filled in.</p>`, "/policies/", "policies");
 

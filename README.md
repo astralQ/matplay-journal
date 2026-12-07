@@ -52,3 +52,7 @@ The daily job lives in the app repository: copy `ci/journal-site.yml` to its `.g
 ## License
 
 Papers, figures and PDFs: CC BY 4.0. Reuse and citation must credit: astralQ, MatPlay Journal No. <number>, <DOI or paper URL>, licensed under CC BY 4.0.
+
+## Versions
+
+A content change is issued as a new version: add `{ "version": 2, "date": "MM/DD/YYYY", "summary": "..." }` under the paper key in `versions.json`. The page then shows the version, date and summary, and the citation carries the version number. Earlier versions are not kept online.
