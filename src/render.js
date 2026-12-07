@@ -179,8 +179,8 @@ ${body}
     const tracks = [...new Set(records.map((r) => r.track).filter(Boolean))].sort();
     const sel = (key, label, opts) => (opts.length ? `<select data-filter="${key}" aria-label="${label}"><option value="">${label}</option>${opts.map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}</select>` : "");
     const issn = config.JOURNAL_ISSN ? `ISSN ${esc(config.JOURNAL_ISSN)}` : "ISSN pending";
-    const body = `<div class="teo-mast"><img class="mast-logo" src="/matplay-logo.png" alt="" width="52" height="52"><b><em>MatPlay</em> Journal</b><span>${esc(TAGLINE)}</span></div>
-<div class="strip"><span>Open access</span><span><a href="${LICENSE.url}" rel="license">${LICENSE.name}</a></span><span>One paper a day</span>${config.JOURNAL_ISSN ? `<span>${issn}</span>` : ""}</div>
+    const body = `<div class="teo-mast"><img class="mast-logo" src="/matplay-logo.png" alt="" width="56" height="56"><b><em>MatPlay</em> Journal</b><span>${esc(TAGLINE)}</span></div>
+<div class="strip"><span>Open access</span><span><a href="${LICENSE.url}" rel="license">${LICENSE.name}</a></span>${config.JOURNAL_ISSN ? `<span>${issn}</span>` : ""}</div>
 <div class="tools">
 <label class="teo-search"><i class="ti ti-search"></i><input id="q" type="search" placeholder="Search papers" aria-label="Search papers" autocomplete="off"></label>
 ${sel("field", "All fields", uniq("field"))}

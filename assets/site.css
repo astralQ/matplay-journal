@@ -13,7 +13,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 /* Site bar */
 .top{background:transparent}
-.top .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.top .wrap{display:flex;align-items:center;gap:22px;height:44px}
 .brand{display:inline-flex;align-items:center;gap:10px;font-family:"Oswald",var(--font-sans);font-size:26px;font-weight:600;letter-spacing:.01em;text-decoration:none;color:var(--tx)}
 .brand img{height:36px;width:36px;display:block}
 .brand em{font-style:normal;color:var(--accent)}
@@ -29,7 +29,7 @@ main{padding:0 0 72px}
 .foot a{color:var(--tx2)}
 
 /* Masthead, intro strip, search and filters */
-.teo-mast{display:flex;align-items:baseline;gap:12px;margin:34px 0 10px;flex-wrap:wrap}
+.teo-mast{display:flex;align-items:baseline;gap:12px;margin:6px 0 10px;flex-wrap:wrap}
 .teo-mast b{font-family:"Oswald",var(--font-sans);font-size:30px;font-weight:600;letter-spacing:.01em}
 .teo-mast b em{font-style:normal;color:var(--accent)}
 .teo-mast span{color:var(--mast);font-size:var(--fs-subhead)}
@@ -193,7 +193,7 @@ details.cite[open] summary .chev{transform:rotate(180deg)}
 @media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
 
-.teo-mast .mast-logo{width:52px;height:52px;align-self:center;margin-right:2px}
+.teo-mast .mast-logo{width:56px;height:56px;align-self:center;margin-right:2px}
 
 /* View toggle, pagination, list view */
 .views{display:inline-flex;gap:2px;margin-left:12px}
@@ -220,3 +220,6 @@ details.cite[open] summary .chev{transform:rotate(180deg)}
 .grid.list .c-bot span{color:var(--tx3);font-size:var(--fs-small);white-space:nowrap}
 .grid.list .c-bot span:last-child{text-align:right}
 @media (max-width:900px){.grid.list .teo-cov .f-face{grid-template-columns:52px minmax(0,1fr) 88px}.grid.list .c-tags,.grid.list .c-bot span:last-child{display:none}}
+
+.teo-mast+.strip{margin-left:70px}
+@media (max-width:760px){.teo-mast+.strip{margin-left:0}}
