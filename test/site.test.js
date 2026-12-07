@@ -83,7 +83,7 @@ test("paper page: metadata, citation formats, credit, disclosure, links", async 
   const h2 = read(out2, "papers/72/index.html");
   assert.match(h2, /<meta name="citation_doi" content="10\.99999\/mpj\.072">/);
   assert.match(h2, /https:\/\/doi\.org\/10\.99999\/mpj\.072/);
-  assert.match(h2, /doi {7}= \{10\.99999\/mpj\.072\}/);
+  assert.match(read(out2, "papers/72/cite.bib"), /doi {7}= \{10\.99999\/mpj\.072\}/);
   for (const d of [out, out2]) fs.rmSync(d, { recursive: true, force: true });
 });
 
