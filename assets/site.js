@@ -138,3 +138,31 @@
     }).catch(() => {});
   }));
 })();
+
+// Language selector: on a paper it opens that translation; elsewhere it is remembered and the
+// cards then open the paper in that language when it has one.
+(() => {
+  const sel = document.getElementById("lang-sel");
+  if (!sel) return;
+  const pref = () => { try { return localStorage.getItem("mpj-lang") || ""; } catch { return ""; } };
+  const key = sel.dataset.paper;
+  if (!key) {
+    const p = pref();
+    if (p && [...sel.options].some((o) => o.value === p)) sel.value = p;
+    const link = () => {
+      const l = sel.value;
+      document.querySelectorAll("a.teo-cov").forEach((a) => {
+        const base = a.getAttribute("href").replace(/^(\/papers\/[^/]+\/).*$/, "$1");
+        const has = (a.dataset.langs || "").split(" ").includes(l);
+        a.setAttribute("href", l !== "en" && has ? base + l + "/" : base);
+      });
+    };
+    link();
+    sel.addEventListener("change", () => { try { localStorage.setItem("mpj-lang", sel.value); } catch { /* this visit only */ } link(); });
+    return;
+  }
+  sel.addEventListener("change", () => {
+    try { localStorage.setItem("mpj-lang", sel.value); } catch { /* this visit only */ }
+    location.href = "/papers/" + key + "/" + (sel.value === "en" ? "" : sel.value + "/");
+  });
+})();

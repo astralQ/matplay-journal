@@ -117,7 +117,7 @@ export function makeRenderer(ctx) {
   const card = (r) => {
         const of = (g) => r.tags.filter((t) => t.group === g).map((t) => t.name).join("|");
     const hay = [r.title, ...Object.values(r.translations).map((t) => t.title), r.comp, r.num, `no.${r.num}`, ...r.tags.map((t) => t.name), ...r.keywords, r.brief].join(" ").toLowerCase();
-    return `<a class="teo-cov${r.brief ? " flips" : ""}" href="${paperPath(r.key)}" data-hay="${esc(hay)}" data-field="${esc(of("field"))}" data-material="${esc(of("material"))}" data-node="${esc(of("node"))}" data-track="${esc(r.track || "")}">`
+    return `<a class="teo-cov${r.brief ? " flips" : ""}" href="${paperPath(r.key)}" data-hay="${esc(hay)}" data-field="${esc(of("field"))}" data-material="${esc(of("material"))}" data-node="${esc(of("node"))}" data-track="${esc(r.track || "")}" data-langs="${LANG_ORDER.filter((l) => l !== "en" && r.translations[l]).join(" ")}">`
       + `<div class="f-in"><div class="f-face f-front" style="background:${coverColor(r)}">`
       + `<div class="c-top"><span>MatPlay Journal</span><span>No.${r.num}</span></div>`
       + coverImg(r)
@@ -129,7 +129,7 @@ export function makeRenderer(ctx) {
   };
 
   // ---- Page shell ----
-  const shell = ({ title, description, path, lang = "en", head = "", body, nav = "" }) => `<!DOCTYPE html>
+  const shell = ({ title, description, path, lang = "en", head = "", body, nav = "", paper = null }) => `<!DOCTYPE html>
 <html lang="${HTML_LANG[lang] || "en"}">
 <head>
 <meta charset="utf-8">
@@ -155,7 +155,7 @@ ${head}<script>try{var t=localStorage.getItem("mpj-theme");if(t==="light")docume
 <body>
 <header class="top"><div class="wrap">
 ${nav === "papers" ? "" : '<a class="brand" href="/"><img src="/matplay-logo.png" alt="" width="36" height="36"><span><em>MatPlay</em> Journal</span></a>'}
-<span class="top-r"><a class="app-link" href="${APP}">Open MatPlay <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><button class="theme" type="button" data-theme-toggle aria-label="Light or dark theme"><i class="ti ti-moon"></i><i class="ti ti-sun"></i></button></span>
+<span class="top-r"><label class="lang-sel" title="Language"><i class="ti ti-world" aria-hidden="true"></i><select id="lang-sel" aria-label="Language"${paper ? ` data-paper="${paper.key}"` : ""}>${LANG_ORDER.map((l) => `<option value="${l}" lang="${HTML_LANG[l]}"${l === lang ? " selected" : ""}${paper && !paper.langs.includes(l) ? " disabled" : ""}>${LANG_LABEL[l]}</option>`).join("")}</select><i class="ti ti-chevron-down" aria-hidden="true"></i></label><a class="app-link" href="${APP}">Open MatPlay <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><button class="theme" type="button" data-theme-toggle aria-label="Light or dark theme"><i class="ti ti-moon"></i><i class="ti ti-sun"></i></button></span>
 </div></header>
 <main><div class="wrap">
 ${body}
@@ -285,7 +285,6 @@ ${r.pdf ? `<a class="mbtn" href="/pdf/${r.pdf}.pdf" download="MatPlay-Journal-No
 </div></details>
 ${r.reproducible ? `<p class="env">${esc(ENV_NOTE)}</p>` : ""}
 </div>
-<div><div class="s-lbl">Language</div><div class="langs">${LANG_ORDER.map((l) => (l === lang ? `<span class="on" lang="${HTML_LANG[l]}">${LANG_LABEL[l]}</span>` : langs.includes(l) ? `<a href="${paperPath(r.key, l)}" lang="${HTML_LANG[l]}" hreflang="${HTML_LANG[l]}">${LANG_LABEL[l]}</a>` : `<span class="off" lang="${HTML_LANG[l]}" title="No translation">${LANG_LABEL[l]}</span>`)).join("")}</div></div>
 <div class="toc-box"><div class="s-lbl">Contents</div><ul class="toc">${secs.map((s) => `<li><a href="#${s.id}">${F(s.title)}</a></li>`).join("")}${related.length ? `<li><a href="#related">Related papers</a></li>` : ""}</ul></div>
 ${r.keywords.length ? `<div><div class="s-lbl">Keywords</div><div class="teo-kw">${r.keywords.map((k) => `<a href="/?q=${encodeURIComponent(k)}" title="Papers with this keyword">${F(k)}</a>`).join("")}</div></div>` : ""}
 </aside>`;
@@ -295,7 +294,7 @@ ${r.keywords.length ? `<div><div class="s-lbl">Keywords</div><div class="teo-kw"
       + (r.cover.kind === "fig" && r.figs.get(r.cover.src) ? `<meta property="og:image" content="${ORIGIN}/fig/${r.figs.get(r.cover.src).hash}.png">\n` : "");
     const body = `<a class="teo-back" href="/"><i class="ti ti-arrow-left"></i>All papers</a>
 <div class="teo-det"><div>${main}</div>${side}</div>`;
-    return shell({ title: `${shown.title} | ${JOURNAL_TITLE} No.${r.num}`, description: lang === "en" ? descriptionOf(r) : shown.title, path, lang, head: meta + alt + og, body, nav: "papers" });
+    return shell({ title: `${shown.title} | ${JOURNAL_TITLE} No.${r.num}`, description: lang === "en" ? descriptionOf(r) : shown.title, path, lang, head: meta + alt + og, body, nav: "papers", paper: { key: r.key, langs } });
   };
 
   // ---- Text pages ----
