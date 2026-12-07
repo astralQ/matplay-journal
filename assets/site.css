@@ -162,7 +162,8 @@ details.cite[open] summary .chev{transform:rotate(180deg)}
 .langs .on{color:var(--tx);border-color:var(--accent);background:var(--accent-soft)}
 .langs span.off{opacity:.4}
 .teo-kw{display:flex;gap:6px;flex-wrap:wrap}
-.teo-kw span{font-size:var(--fs-caption);color:var(--tx2);background:var(--node2);border-radius:6px;padding:3px 8px}
+.teo-kw a{text-decoration:none;font-size:var(--fs-caption);color:var(--tx2);background:var(--node2);border-radius:6px;padding:3px 8px}
+.teo-kw a:hover{color:var(--tx);box-shadow:inset 0 0 0 0.5px var(--accent)}
 .lic{font-size:var(--fs-small);color:var(--tx2);line-height:1.6}
 .lic a{color:var(--accent);text-decoration:none}
 

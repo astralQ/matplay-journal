@@ -288,7 +288,7 @@ ${r.reproducible ? `<p class="env">${esc(ENV_NOTE)}</p>` : ""}
 </div>
 <div><div class="s-lbl">Language</div><div class="langs">${LANG_ORDER.map((l) => (l === lang ? `<span class="on" lang="${HTML_LANG[l]}">${LANG_LABEL[l]}</span>` : langs.includes(l) ? `<a href="${paperPath(r.key, l)}" lang="${HTML_LANG[l]}" hreflang="${HTML_LANG[l]}">${LANG_LABEL[l]}</a>` : `<span class="off" lang="${HTML_LANG[l]}" title="No translation">${LANG_LABEL[l]}</span>`)).join("")}</div></div>
 <div class="toc-box"><div class="s-lbl">Contents</div><ul class="toc">${secs.map((s) => `<li><a href="#${s.id}">${F(s.title)}</a></li>`).join("")}${related.length ? `<li><a href="#related">Related papers</a></li>` : ""}</ul></div>
-${r.keywords.length ? `<div><div class="s-lbl">Keywords</div><div class="teo-kw">${r.keywords.map((k) => `<span>${F(k)}</span>`).join("")}</div></div>` : ""}
+${r.keywords.length ? `<div><div class="s-lbl">Keywords</div><div class="teo-kw">${r.keywords.map((k) => `<a href="/?q=${encodeURIComponent(k)}" title="Papers with this keyword">${F(k)}</a>`).join("")}</div></div>` : ""}
 </aside>`;
     const alt = langs.map((l) => `<link rel="alternate" hreflang="${HTML_LANG[l]}" href="${ORIGIN}${paperPath(r.key, l)}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${ORIGIN}${paperPath(r.key)}">\n`;
     const meta = lang === "en" ? citationMetaOf(r).map(([n, c]) => `<meta name="${n}" content="${esc(c)}">`).join("\n") + "\n" : "";
