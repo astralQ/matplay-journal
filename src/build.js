@@ -70,6 +70,8 @@ export async function build({ appPath, now, out = path.join(ROOT, "dist"), confi
   put("404.html", R.notFoundPage()); pages++;
   put("feed.xml", R.feed(records, now));
   put("sitemap.xml", R.sitemap(records));
+  // Published papers by address key: their journal number (read by the analytics dashboard).
+  put("papers.json", JSON.stringify(Object.fromEntries(records.map((r) => [r.key, { num: r.num }]))));
   put("robots.txt", R.robots());
   put("_headers", [
     "/assets/*", "  Cache-Control: public, max-age=31536000, immutable",
