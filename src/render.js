@@ -41,9 +41,12 @@ export function makeRenderer(ctx) {
   const Rich = (s) => refParts(s).map((p) => (p.doi ? `<a href="https://doi.org/${esc(p.doi)}" rel="noopener">https://doi.org/${esc(p.doi)}</a>` : F(p.text))).join("");
   const tagLabel = (t) => "#" + String(t.name).split(/[^\p{L}\p{N}]+/u).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join("");
   const tagHref = (t) => `/?${t.group === "node" ? "node" : t.group}=${encodeURIComponent(t.name)}`;
-  const coverColor = (r) => (look.COVER_KEPT.has(r.key)
-    ? look.COVER[(Number(r.key) - 1) % look.COVER.length] || look.COVER[0]
-    : look.COVER_LIGHT[(Number(r.num) - 1) % look.COVER_LIGHT.length] || look.COVER_LIGHT[0]);
+  // One muted family (same saturation and lightness, hues from slate-blue through the brand mauve to rose).
+  const HUES = [268, 214, 300, 196, 322, 252, 176, 284];
+  const coverColor = (r) => {
+    const h = HUES[(Number(r.num) - 1) % HUES.length];
+    return `linear-gradient(160deg,hsl(${h} 26% 30%),hsl(${h} 28% 19%))`;
+  };
   const paperPath = (key, lang = "en") => `/papers/${key}/${lang === "en" ? "" : lang + "/"}`;
   const doiOfRec = (r) => doiOf(r.key, prefix);
   const linkOf = (r) => (doiOfRec(r) ? `https://doi.org/${doiOfRec(r)}` : landingUrlOf(r.key, ORIGIN));
@@ -117,13 +120,13 @@ export function makeRenderer(ctx) {
         const of = (g) => r.tags.filter((t) => t.group === g).map((t) => t.name).join("|");
     const hay = [r.title, ...Object.values(r.translations).map((t) => t.title), r.comp, r.num, `no.${r.num}`, ...r.tags.map((t) => t.name), ...r.keywords, r.brief].join(" ").toLowerCase();
     return `<a class="teo-cov${r.brief ? " flips" : ""}" href="${paperPath(r.key)}" data-hay="${esc(hay)}" data-field="${esc(of("field"))}" data-material="${esc(of("material"))}" data-node="${esc(of("node"))}" data-track="${esc(r.track || "")}">`
-      + `<div class="f-in"><div class="f-face f-front">`
+      + `<div class="f-in"><div class="f-face f-front" style="background:${coverColor(r)}">`
       + `<div class="c-top"><span>MatPlay Journal</span><span>No.${r.num}</span></div>`
       + coverImg(r)
       + `<div class="c-title">${F(r.title)}</div>`
       + `<div class="c-tags">${r.tags.map((t) => `<span class="c-tag">${esc(tagLabel(t))}</span>`).join("")}</div>`
       + `<div class="c-bot"><span>${r.date}</span><span>${r.reproduced ? "Reproduced" : ""}</span></div></div>`
-      + (r.brief ? `<div class="f-face f-back" aria-hidden="true"><div class="c-top"><span>MatPlay Journal</span><span>No.${r.num}</span></div><p class="c-brief">${F(continuing(r.brief))}</p><span class="c-read">Read more ${arrow}</span></div>` : "")
+      + (r.brief ? `<div class="f-face f-back" style="background:${coverColor(r)}" aria-hidden="true"><div class="c-top"><span>MatPlay Journal</span><span>No.${r.num}</span></div><p class="c-brief">${F(continuing(r.brief))}</p><span class="c-read">Read more ${arrow}</span></div>` : "")
       + `</div></a>`;
   };
 
@@ -180,7 +183,7 @@ ${body}
     const sel = (key, label, opts) => (opts.length ? `<select data-filter="${key}" aria-label="${label}"><option value="">${label}</option>${opts.map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}</select>` : "");
     const issn = config.JOURNAL_ISSN ? `ISSN ${esc(config.JOURNAL_ISSN)}` : "ISSN pending";
     const body = `<div class="teo-mast"><img class="mast-logo" src="/matplay-logo.png" alt="" width="56" height="56"><b><em>MatPlay</em> Journal</b><span>${esc(TAGLINE)}</span></div>
-<div class="strip"><span>Open access</span><span><a href="${LICENSE.url}" rel="license">${LICENSE.name}</a></span>${config.JOURNAL_ISSN ? `<span>${issn}</span>` : ""}</div>
+<div class="strip"><span>Open access</span>${config.JOURNAL_ISSN ? `<span>${issn}</span>` : ""}</div>
 <div class="tools">
 <label class="teo-search"><i class="ti ti-search"></i><input id="q" type="search" placeholder="Search papers" aria-label="Search papers" autocomplete="off"></label>
 ${sel("field", "All fields", uniq("field"))}

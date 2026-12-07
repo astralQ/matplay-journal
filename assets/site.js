@@ -36,7 +36,7 @@
       const v = params.get(s.dataset.filter);
       if (v && [...s.options].some((o) => o.value === v)) s.value = v;
     }
-    const PAGE = 15;
+    const PAGE = 20;
     const pager = document.getElementById("pager");
     let page = Math.max(1, parseInt(params.get("page") || "1", 10) || 1);
     let view = params.get("view") || "";
