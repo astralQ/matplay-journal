@@ -166,3 +166,48 @@
     location.href = "/papers/" + key + "/" + (sel.value === "en" ? "" : sel.value + "/");
   });
 })();
+
+// Dropdowns drawn by the page (the browser's own option list is white and bordered): each <select>
+// stays as the source of truth and is hidden; a button and a themed list stand in for it.
+(() => {
+  const open = { cur: null };
+  const closeAll = () => { if (open.cur) { open.cur.classList.remove("open"); open.cur.querySelector("button").setAttribute("aria-expanded", "false"); open.cur = null; } };
+  document.addEventListener("click", (e) => { if (open.cur && !open.cur.contains(e.target)) closeAll(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
+  document.querySelectorAll(".tools select, .lang-sel select").forEach((sel) => {
+    const dd = document.createElement("div");
+    dd.className = "dd";
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", sel.getAttribute("aria-label") || "");
+    const list = document.createElement("ul");
+    list.setAttribute("role", "listbox");
+    const sync = () => {
+      btn.textContent = sel.options[sel.selectedIndex]?.textContent || "";
+      list.querySelectorAll("li").forEach((li) => li.setAttribute("aria-selected", String(li.dataset.v === sel.value)));
+    };
+    [...sel.options].forEach((o) => {
+      const li = document.createElement("li");
+      li.setAttribute("role", "option"); li.dataset.v = o.value; li.textContent = o.textContent;
+      if (o.lang) li.lang = o.lang;
+      if (o.disabled) li.setAttribute("aria-disabled", "true");
+      li.addEventListener("click", () => {
+        if (o.disabled) return;
+        sel.value = o.value;
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        sync(); closeAll();
+      });
+      list.appendChild(li);
+    });
+    btn.addEventListener("click", () => {
+      const was = dd.classList.contains("open");
+      closeAll();
+      if (!was) { dd.classList.add("open"); btn.setAttribute("aria-expanded", "true"); open.cur = dd; }
+    });
+    sel.addEventListener("change", sync);
+    sel.classList.add("dd-native"); sel.tabIndex = -1; sel.setAttribute("aria-hidden", "true");
+    dd.append(btn, list);
+    sel.after(dd);
+    sync();
+  });
+})();

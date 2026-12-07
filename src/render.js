@@ -155,7 +155,7 @@ ${head}<script>try{var t=localStorage.getItem("mpj-theme");if(t==="light")docume
 <body>
 <header class="top"><div class="wrap">
 ${nav === "papers" ? "" : '<a class="brand" href="/"><img src="/matplay-logo.png" alt="" width="36" height="36"><span><em>MatPlay</em> Journal</span></a>'}
-<span class="top-r"><label class="lang-sel" title="Language"><i class="ti ti-world" aria-hidden="true"></i><select id="lang-sel" aria-label="Language"${paper ? ` data-paper="${paper.key}"` : ""}>${LANG_ORDER.map((l) => `<option value="${l}" lang="${HTML_LANG[l]}"${l === lang ? " selected" : ""}${paper && !paper.langs.includes(l) ? " disabled" : ""}>${LANG_LABEL[l]}</option>`).join("")}</select><i class="ti ti-chevron-down" aria-hidden="true"></i></label><a class="app-link" href="${APP}">Open MatPlay <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><button class="theme" type="button" data-theme-toggle aria-label="Light or dark theme"><i class="ti ti-moon"></i><i class="ti ti-sun"></i></button></span>
+<span class="top-r"><span class="lang-sel" title="Language"><i class="ti ti-world" aria-hidden="true"></i><select id="lang-sel" aria-label="Language"${paper ? ` data-paper="${paper.key}"` : ""}>${LANG_ORDER.map((l) => `<option value="${l}" lang="${HTML_LANG[l]}"${l === lang ? " selected" : ""}${paper && !paper.langs.includes(l) ? " disabled" : ""}>${LANG_LABEL[l]}</option>`).join("")}</select><i class="ti ti-chevron-down" aria-hidden="true"></i></span><button class="theme" type="button" data-theme-toggle aria-label="Light or dark theme"><i class="ti ti-moon"></i><i class="ti ti-sun"></i></button></span>
 </div></header>
 <main><div class="wrap">
 ${body}
@@ -177,7 +177,7 @@ ${body}
     const tracks = [...new Set(records.map((r) => r.track).filter(Boolean))].sort();
     const sel = (key, label, opts) => (opts.length ? `<select data-filter="${key}" aria-label="${label}"><option value="">${label}</option>${opts.map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}</select>` : "");
     const issn = config.JOURNAL_ISSN ? `ISSN ${esc(config.JOURNAL_ISSN)}` : "ISSN pending";
-    const body = `<div class="teo-mast"><img class="mast-logo" src="/matplay-logo.png" alt="" width="56" height="56"><div class="mast-t"><b><em>MatPlay</em> Journal</b><span>${esc(TAGLINE)}</span></div></div>
+    const body = `<div class="teo-mast"><img class="mast-logo" src="/matplay-logo.png" alt="" width="56" height="56"><div class="mast-t"><b><em>MatPlay</em> Journal</b><span>${esc(TAGLINE)}</span></div><a class="mast-cta" href="${APP}">Run your own calculations<i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
 ${config.JOURNAL_ISSN ? `<div class="strip"><span>${issn}</span></div>` : ""}
 <div class="tools">
 ${sel("field", "All fields", uniq("field"))}

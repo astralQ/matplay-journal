@@ -244,3 +244,26 @@ details.cite[open] summary .chev{transform:rotate(180deg)}
 .lang-sel select option{color:#111;background:#fff}
 .lang-sel .ti-world{font-size:17px}.lang-sel .ti-chevron-down{font-size:13px;pointer-events:none}
 .lang-sel:focus-within{box-shadow:0 0 0 2px var(--accent-soft)}
+
+/* Themed dropdowns */
+.dd{position:relative;display:inline-block}
+.dd-native{position:absolute!important;opacity:0;pointer-events:none;width:0!important;height:0!important}
+.dd>button{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;background:var(--node);color:var(--tx);font:inherit;font-size:var(--fs-small);cursor:pointer;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dd>button::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.6;flex:none}
+.dd>button:focus-visible{box-shadow:0 0 0 1.5px var(--accent)}
+.dd ul{position:absolute;z-index:50;top:calc(100% + 6px);left:0;min-width:100%;max-height:320px;overflow:auto;margin:0;padding:6px;list-style:none;background:var(--node2);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:none}
+.dd.open ul{display:block}
+.dd li{padding:8px 12px;border-radius:8px;font-size:var(--fs-small);color:var(--tx);cursor:pointer;white-space:nowrap}
+.dd li:hover{background:var(--wash)}
+.dd li[aria-selected="true"]{background:var(--accent-soft)}
+.dd li[aria-disabled="true"]{opacity:.35;cursor:default}
+.dd li[aria-disabled="true"]:hover{background:transparent}
+.lang-sel .dd>button{background:transparent;height:34px;padding:0 4px}
+.lang-sel .dd>button::after{display:none}
+.lang-sel .dd ul{left:auto;right:0}
+.lang-sel{padding:0 6px}
+.lang-sel:hover .dd>button{color:var(--tx)}
+.lang-sel:focus-within{box-shadow:none}
+.mast-cta{margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:12px;background:var(--accent);color:#fff;font-size:var(--fs-body);font-weight:600;text-decoration:none}
+.mast-cta:hover{filter:brightness(1.1)}
+.mast-cta .ti{font-size:18px}
