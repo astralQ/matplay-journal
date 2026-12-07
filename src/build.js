@@ -30,6 +30,7 @@ export async function build({ appPath, now, out = path.join(ROOT, "dist"), confi
   const assets = { css: `/assets/site.${hashOf(css).slice(0, 12)}.css`, js: `/assets/site.${hashOf(js).slice(0, 12)}.js` };
   put(assets.css, css);
   put(assets.js, js);
+  put("matplay-logo.png", fs.readFileSync(path.join(ROOT, "assets", "matplay-logo.png")));
   if (fs.existsSync(app.favicon)) put("favicon.png", fs.readFileSync(app.favicon));
 
   // Covers, figures and PDFs of the published papers only.

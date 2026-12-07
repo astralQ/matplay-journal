@@ -154,15 +154,21 @@ ${head}<script>try{var t=localStorage.getItem("mpj-theme");if(t?t==="light":matc
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><em>MatPlay</em> Journal</a>
-<nav class="nav"><a href="/"${nav === "papers" ? ' class="on"' : ""}>Papers</a><a href="/policies/"${nav === "policies" ? ' class="on"' : ""}>Policies</a><a href="/about/"${nav === "about" ? ' class="on"' : ""}>About</a></nav>
+<a class="brand" href="/"><img src="/matplay-logo.png" alt="" width="36" height="36"><span><em>MatPlay</em> Journal</span></a>
 <button class="theme" type="button" data-theme-toggle aria-label="Light or dark theme"><i class="ti ti-moon"></i><i class="ti ti-sun"></i></button>
 </div></header>
 <main><div class="wrap">
 ${body}
 </div></main>
 <footer class="foot"><div class="wrap">
-${JOURNAL_TITLE} is published by ${PUBLISHER_FULL}, ${PUBLISHER_ADDRESS}. Open access: papers, figures and PDFs are licensed under <a href="${LICENSE.url}" rel="license">${LICENSE.name}</a>; reuse and citation must credit ${PUBLISHER}, ${JOURNAL_TITLE}, the paper's number and its DOI or URL (<a href="/policies/#cite">how to cite</a>). Contact <a href="mailto:${config.CONTACT_EMAIL}">${config.CONTACT_EMAIL}</a>.
+<div class="foot-grid">
+<div class="foot-id"><a class="foot-brand" href="/"><img src="/matplay-logo.png" alt="" width="28" height="28"><span><em>MatPlay</em> Journal</span></a>
+<p>Computational materials studies. Open access, free to read.</p></div>
+<div><h4>Journal</h4><a href="/policies/"${nav === "policies" ? ' class="on"' : ""}>Policies</a><a href="/about/"${nav === "about" ? ' class="on"' : ""}>About</a><a href="/policies/#cite">How to cite</a><a href="/feed.xml">RSS</a></div>
+<div><h4>License</h4><a href="${LICENSE.url}" rel="license">${LICENSE.name}</a><p>Reuse and citation must credit ${PUBLISHER}, ${JOURNAL_TITLE}, the paper's number and its DOI or URL.</p></div>
+<div><h4>Publisher</h4><p>${PUBLISHER_FULL}<br>${PUBLISHER_ADDRESS}</p><a href="mailto:${config.CONTACT_EMAIL}">${config.CONTACT_EMAIL}</a></div>
+</div>
+<div class="foot-bar">&copy; ${new Date().getUTCFullYear()} ${PUBLISHER}. Papers, figures and PDFs are open access under ${LICENSE.name}.</div>
 </div></footer>
 </body>
 </html>
