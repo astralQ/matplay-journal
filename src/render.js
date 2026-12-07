@@ -165,7 +165,7 @@ ${body}
 <footer class="foot"><div class="wrap foot-row">
 <div class="foot-co"><strong>${PUBLISHER_FULL.toUpperCase()}</strong><span>${PUBLISHER_ADDRESS}</span></div>
 <div class="foot-r">
-<nav class="foot-nav"><a href="/policies/"${nav === "policies" ? ' class="on"' : ""}>Policies</a><a href="mailto:${config.CONTACT_EMAIL}">Contact</a></nav>
+<nav class="foot-nav"><a href="/policies/"${nav === "policies" ? ' class="on"' : ""}>Policies</a></nav>
 <span class="foot-cp">&copy; ${new Date().getUTCFullYear()} ${PUBLISHER}</span>
 </div></div></footer>
 <button class="to-top" id="to-top" type="button" aria-label="Back to top" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15V3M3.5 8.5L9 3l5.5 5.5"/></svg></button>
@@ -328,7 +328,9 @@ ${r.keywords.length ? `<div><div class="s-lbl">Keywords</div><div class="teo-kw"
 <h2 id="corrections">Corrections</h2>
 <p>Published papers are not edited. An error found after publication is reported in a dated notice at the top of the paper's page. A change of content is issued as a new version: the paper's page shows the current version with a short summary of what changed, and every earlier version stays available at its own address. A paper keeps one DOI and one address; DOIs are never deleted or reused, and a paper's page is never removed.</p>
 <h2 id="license">License and reuse</h2>
-<p>Papers, figures, tables and PDFs are open access under ${lic}. Reuse requires credit: <b>&ldquo;${PUBLISHER}, ${JOURNAL_TITLE} No. &lt;number&gt;, &lt;DOI or paper URL&gt;&rdquo;</b>. Each paper's Cite panel gives this credit filled in.</p>`, "/policies/", "policies");
+<p>Papers, figures, tables and PDFs are open access under ${lic}. Reuse requires credit: <b>&ldquo;${PUBLISHER}, ${JOURNAL_TITLE} No. &lt;number&gt;, &lt;DOI or paper URL&gt;&rdquo;</b>. Each paper's Cite panel gives this credit filled in.</p>
+<h2 id="contact">Contact</h2>
+<p>Questions, error reports and permission requests: ${mail}.</p>`, "/policies/", "policies");
 
   const notFoundPage = () => shell({ title: `Page not found | ${JOURNAL_TITLE}`, description: "Page not found.", path: "/404", body: `<div class="doc"><h1>Page not found</h1><p class="lead">There is no page at this address. <a href="/">All papers</a></p></div>` });
 
