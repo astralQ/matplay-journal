@@ -20,7 +20,7 @@ const jobs=${JSON.stringify(Object.fromEntries(todo.map((h) => [h, jobs[h]])))},
 for(const [h,j] of Object.entries(jobs)){v.clear();v.addModel(j.cif,"cif");
 const map=Object.fromEntries(j.els.map(e=>[e,COL[e]===undefined?0xc8c8c8:COL[e]]));
 v.setStyle({},{sphere:{scale:0.34,colorscheme:{prop:"elem",map}},stick:{radius:0.12,colorscheme:{prop:"elem",map}}});
-v.zoomTo();v.rotate(20,"x");v.rotate(-30,"y");v.zoomTo();v.zoom(1.15);v.render();
+v.zoomTo();v.rotate(20,"x");v.rotate(-30,"y");v.zoomTo();v.zoom(0.78);v.render();
 await fetch("/save/"+h,{method:"POST",body:v.pngURI()});document.getElementById("log").textContent+=h+" ";}
 document.title="done";})();</script>`;
 let left = todo.length;
