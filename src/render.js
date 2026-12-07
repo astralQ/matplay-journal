@@ -257,7 +257,7 @@ ${records.map(card).join("\n")}
     const reproduce = `${APP}/apps?paper=${encodeURIComponent(r.key)}&reproduce=1`;
     const badges = [
       r.track ? `<span class="badge">Track ${esc(r.track)}</span>` : "",
-      r.reproduced ? `<span class="badge rep"><i class="ti ti-circle-check"></i>Reproduced</span>` : "",
+      
     ].join("");
     const notices = (ctx.notices[r.key] || []).map((n) => `<div class="notice"><b>Notice, ${esc(n.date)}.</b> ${F(n.text)}</div>`).join("");
     const main = `<div class="badges">${badges}</div>
@@ -305,13 +305,11 @@ ${r.keywords.length ? `<div><div class="s-lbl">Keywords</div><div class="teo-kw"
   const policiesPage = () => doc("Editorial and correction policy", "How MatPlay Journal papers are written, checked, corrected and reused.", `
 <h2 id="writing">Writing and checks</h2>
 <p>Every paper is written by MatPlay AI, which picks the topic, runs the computations in MatPlay and writes the manuscript from the results. Papers report computational results only; no experimental validation is claimed unless a paper says so.</p>
-<p>Before publication each paper passes two independent reviews of its methods, numbers, claims and references, and most are also run again in MatPlay to confirm the published numbers. These checks are not peer review in the sense of a traditional journal. ${esc(ENV_NOTE)}</p>
+<p>Before publication each paper passes two independent reviews of its methods, numbers, claims and references, and most are also run again in MatPlay to confirm the published numbers. These checks are not peer review in the sense of a traditional journal.</p>
 <h2 id="corrections">Corrections</h2>
 <p>Published papers are not edited. A problem found after publication is reported in a dated notice at the top of the paper's page. DOIs are never deleted or reused, and a paper's page is never removed.</p>
 <h2 id="license">License and reuse</h2>
-<p>Papers, figures, tables and PDFs are open access under ${lic}. Reuse requires credit: <b>&ldquo;${PUBLISHER}, ${JOURNAL_TITLE} No. &lt;number&gt;, &lt;DOI or paper URL&gt;&rdquo;</b>. Each paper's Cite panel gives this credit filled in.</p>
-<h2 id="contact">Contact</h2>
-<p>Questions, error reports and permission requests: ${mail}.</p>`, "/policies/", "policies");
+<p>Papers, figures, tables and PDFs are open access under ${lic}. Reuse requires credit: <b>&ldquo;${PUBLISHER}, ${JOURNAL_TITLE} No. &lt;number&gt;, &lt;DOI or paper URL&gt;&rdquo;</b>. Each paper's Cite panel gives this credit filled in.</p>`, "/policies/", "policies");
 
   const aboutPage = (count) => doc("About MatPlay Journal", TAGLINE + ".", `
 <p>${JOURNAL_TITLE} publishes short computational materials studies: doping and substitution screens, electrolyte and cathode stability, band gaps and band structures, phonons, reaction energies, synthesis routes and benchmarks of the methods themselves. Each study is planned, run and written by MatPlay AI on <a href="${APP}">MatPlay</a>, astralQ's platform for materials computation, and is published only after two independent reviews; most are also reproduced automatically before publication (see the <a href="/policies/">policies</a>).</p>
