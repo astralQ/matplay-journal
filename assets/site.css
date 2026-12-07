@@ -29,7 +29,7 @@ main{padding:0 0 72px}
 .foot a{color:var(--tx2)}
 
 /* Masthead, intro strip, search and filters */
-.teo-mast{display:flex;align-items:baseline;gap:12px;margin:6px 0 10px;flex-wrap:wrap}
+.teo-mast{display:flex;align-items:baseline;gap:12px;margin:6px 0 30px;flex-wrap:wrap}
 .teo-mast b{font-family:"Oswald",var(--font-sans);font-size:30px;font-weight:600;letter-spacing:.01em}
 .teo-mast b em{font-style:normal;color:var(--accent)}
 .teo-mast span{color:var(--mast);font-size:var(--fs-subhead)}
