@@ -51,7 +51,7 @@ The daily job lives in the app repository: copy `ci/journal-site.yml` to its `.g
 
 ## Analytics
 
-Each page load sends an anonymous page view to `POST /api/track` (`assets/site.js`), the same design as the astralQ marketing site's tracker: a random session id in localStorage that rotates after 60 minutes, the path, the referrer, the device class and the time on page; Cloudflare adds country, region and city. No cookies, no IP. A browser refresh is not counted. The Worker writes the view to the shared web-analytics D1 store (`page_views`, binding `ANALYTICS_DB`) tagged with the host `matplay-journal.astralq.com`; the astralQ analytics dashboard shows it on its Journal tab.
+Each page load sends an anonymous page view to `POST /api/track` (`assets/site.js`), the same design as the astralQ marketing site's tracker: a random session id in localStorage that rotates after 60 minutes, the path, the referrer, the device class and the time on page; Cloudflare adds country, region and city. No cookies. The IP is never stored: the Worker turns it into a salted one-way hash (Worker secret `IP_SALT`, column `page_views.ip_hash`) only so that the same address opening the same page again within 30 minutes counts as one view, and the hash is wiped from the row after 24 hours. Without `IP_SALT` nothing is hashed and every view is stored. A browser refresh is not counted. The Worker writes the view to the shared web-analytics D1 store (`page_views`, binding `ANALYTICS_DB`) tagged with the host `matplay-journal.astralq.com`; the astralQ analytics dashboard shows it on its Journal tab.
 
 ## License
 

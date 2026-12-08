@@ -55,3 +55,26 @@ test("everything else is served from the static assets", async () => {
   assert.equal(await res.text(), "ok");
   assert.equal(asked, "/papers/12/");
 });
+
+test("the IP is stored only as a salted hash, and an address on the same page within 30 minutes is one view", async () => {
+  const db = fakeDb();
+  const req = () => new Request(`${ORIGIN}/api/track`, { method: "POST", body: JSON.stringify({ type: "view", vid: "v9", path: "/", sessionId: "s9" }), headers: { origin: ORIGIN, "cf-connecting-ip": "203.0.113.7" } });
+  await worker.fetch(req(), { ANALYTICS_DB: db, IP_SALT: "pepper" });
+  const call = db.calls[0];
+  assert.match(call.sql, /WHERE NOT EXISTS/);
+  const hash = call.args[10];
+  assert.match(hash, /^[0-9a-f]{32}$/);
+  assert.ok(!JSON.stringify(call.args).includes("203.0.113.7"));
+  assert.equal(call.args[12], hash);
+  assert.equal(call.args[13], "/");
+  assert.equal(Date.parse(call.args[1]) - Date.parse(call.args[14]), 30 * 60 * 1000);
+  const other = fakeDb();
+  await worker.fetch(req(), { ANALYTICS_DB: other, IP_SALT: "another" });
+  assert.notEqual(other.calls[0].args[10], hash);
+});
+
+test("without the salt or an address nothing is hashed and every view is stored", async () => {
+  const db = fakeDb();
+  await worker.fetch(post({ type: "view", vid: "v1" }), { ANALYTICS_DB: db });
+  assert.equal(db.calls[0].args[10], null);
+});
