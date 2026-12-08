@@ -222,7 +222,7 @@ ${records.map((r) => card(r)).join("\n")}
 <div class="teo-empty" id="empty" data-i18n="noMatch" hidden>No papers match.</div>
 <nav class="pager" id="pager" aria-label="Pages" hidden></nav>`;
     const head = `<meta property="og:type" content="website">\n`;
-    return shell({ title: `${JOURNAL_TITLE}: computational materials studies`, description: DESCRIPTION, path: "/", head, body, nav: "papers" });
+    return shell({ title: JOURNAL_TITLE, description: DESCRIPTION, path: "/", head, body, nav: "papers" });
   };
 
   // ---- Paper ----
