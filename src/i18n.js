@@ -12,7 +12,7 @@ export const UI = {
   allFields: { en: "All fields", ko: "모든 분야", zh: "全部领域", ja: "すべての分野" },
   allMaterials: { en: "All materials", ko: "모든 소재", zh: "全部材料", ja: "すべての材料" },
   allCalcs: { en: "All calculations", ko: "모든 계산", zh: "全部计算", ja: "すべての計算" },
-  allTracks: { en: "All tracks", ko: "모든 트랙", zh: "全部方向", ja: "すべてのトラック" },
+  allTracks: { en: "All tracks", ko: "모든 Track", zh: "全部 Track", ja: "すべての Track" },
   clearAll: { en: "Clear all", ko: "모두 지우기", zh: "全部清除", ja: "すべてクリア" },
   search: { en: "Search papers", ko: "논문 검색", zh: "搜索论文", ja: "論文を検索" },
   cardView: { en: "Card view", ko: "카드 보기", zh: "卡片视图", ja: "カード表示" },
@@ -82,7 +82,7 @@ export const UI = {
   notice: { en: "Notice", ko: "공지", zh: "通知", ja: "お知らせ" },
   version: { en: "Version", ko: "버전", zh: "版本", ja: "バージョン" },
   earlier: { en: "Earlier changes:", ko: "이전 변경:", zh: "此前更改：", ja: "以前の変更：" },
-  track: { en: "Track", ko: "트랙", zh: "方向", ja: "トラック" },
+  track: { en: "Track", ko: "Track", zh: "Track", ja: "Track" },
 };
 
 /** The word for `key` in `lang` (English when missing), with {name} filled from `vars`. */
