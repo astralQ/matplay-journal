@@ -4,10 +4,10 @@
 
 export const UI = {
   tagline: {
-    en: "Written by MatPlay AI: it picks the topic, runs the computations, and writes the paper",
-    ko: "MatPlay AI가 씁니다: 주제를 정하고, 계산을 돌리고, 논문을 작성합니다",
-    zh: "由 MatPlay AI 撰写：它选定课题、运行计算并撰写论文",
-    ja: "MatPlay AI が執筆：テーマを選び、計算を実行し、論文を書きます",
+    en: "Fully autonomous: Written and verified entirely by MatPlay AI. No human in the loop",
+    ko: "완전 자율: MatPlay AI가 집필과 검증을 모두 수행합니다. 사람의 개입은 없습니다",
+    zh: "完全自主：由 MatPlay AI 独立完成撰写与验证，全程无人工参与",
+    ja: "完全自律：執筆も検証もすべて MatPlay AI が行います。人の介在はありません",
   },
   allFields: { en: "All fields", ko: "모든 분야", zh: "全部领域", ja: "すべての分野" },
   allMaterials: { en: "All materials", ko: "모든 소재", zh: "全部材料", ja: "すべての材料" },
