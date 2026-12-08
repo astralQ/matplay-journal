@@ -4,6 +4,42 @@
 // load (a browser refresh is not counted) and the time on page when the page is hidden or left,
 // sent to /api/track. Anonymous: a random session id kept in localStorage that rotates after 60
 // minutes without a view. No cookies.
+// The reader's language. A paper page is written in its own language; the paper list is one page
+// for all, so its words and each card's title and summary are switched here to the language the
+// reader picked (kept in localStorage), before the dropdowns below are drawn from them.
+(() => {
+  const UI = __I18N__;
+  const CODE = { en: "en", ko: "ko", zh: "zh-Hans", ja: "ja" };
+  const fromHtml = { "zh-Hans": "zh" };
+  const sel = document.getElementById("lang-sel");
+  const onList = !!sel && !sel.dataset.paper;
+  let lang = fromHtml[document.documentElement.lang] || document.documentElement.lang || "en";
+  if (onList) {
+    let p = "";
+    try { p = localStorage.getItem("mpj-lang") || ""; } catch { /* default */ }
+    lang = CODE[p] ? p : "en";
+  }
+  window.mpjLang = lang;
+  window.mpjT = (k, vars = {}) => {
+    const e = UI[k] || {};
+    return String(e[lang] || e.en || k).replace(/\{(\w+)\}/g, (_, n) => (n in vars ? String(vars[n]) : `{${n}}`));
+  };
+  if (!onList || lang === "en") return;
+  document.documentElement.lang = CODE[lang];
+  const T = window.mpjT;
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = T(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.placeholder = T(el.dataset.i18nPh); });
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", T(el.dataset.i18nAria)); });
+  document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = T(el.dataset.i18nTitle); });
+  // Each piece written in every language: show the reader's (English when it has none).
+  const groups = new Set([...document.querySelectorAll("[data-l]")].map((el) => el.parentElement));
+  for (const g of groups) {
+    const kids = [...g.children].filter((c) => c.dataset.l);
+    const pick = kids.find((c) => c.dataset.l === lang) || kids.find((c) => c.dataset.l === "en");
+    for (const c of kids) c.hidden = c !== pick;
+  }
+})();
+
 (() => {
   const SID_KEY = "aq_sid";
   const SID_TTL = 60 * 60 * 1000;
@@ -122,7 +158,7 @@
         for (const v of vals) {
           any = true;
           const c = document.createElement("button");
-          c.type = "button"; c.className = "chip"; c.setAttribute("aria-label", `Remove ${labelOf(s, v)}`);
+          c.type = "button"; c.className = "chip"; c.setAttribute("aria-label", `${window.mpjT("remove")} ${labelOf(s, v)}`);
           c.innerHTML = `<span></span><i class="ti ti-x" aria-hidden="true"></i>`;
           c.firstChild.textContent = labelOf(s, v);
           c.addEventListener("click", () => { chosen.get(s).delete(v); apply(true); });
@@ -171,7 +207,7 @@
       page = Math.min(page, pages);
       const shown = new Set(hits.slice((page - 1) * PAGE, page * PAGE));
       for (const c of cards) c.hidden = !shown.has(c);
-      if (count) count.textContent = n === cards.length ? `${n} papers` : `${n} of ${cards.length} papers`;
+      if (count) count.textContent = n === cards.length ? window.mpjT("papersN", { n }) : window.mpjT("papersNofM", { n, m: cards.length });
       if (empty) empty.hidden = n > 0;
       const any = paint(words.length > 0);
       if (clear) clear.hidden = !(words.length || any);
@@ -180,10 +216,10 @@
         const b = (label, p, o = {}) => `<button type="button" data-page="${p}"${o.on ? ' aria-current="page" class="on"' : ""}${o.off ? " disabled" : ""}${o.aria ? ` aria-label="${o.aria}"` : ""}>${label}</button>`;
         const nums = [];
         for (let i = 1; i <= pages; i++) if (i === 1 || i === pages || Math.abs(i - page) <= 1) nums.push(i);
-        let html = b("&lsaquo;", page - 1, { off: page === 1, aria: "Previous page" });
+        let html = b("&lsaquo;", page - 1, { off: page === 1, aria: window.mpjT("prevPage") });
         let last = 0;
         for (const i of nums) { if (i - last > 1) html += "<span>&hellip;</span>"; html += b(i, i, { on: i === page }); last = i; }
-        html += b("&rsaquo;", page + 1, { off: page === pages, aria: "Next page" });
+        html += b("&rsaquo;", page + 1, { off: page === pages, aria: window.mpjT("nextPage") });
         pager.innerHTML = html;
       }
       if (push) {
@@ -245,7 +281,7 @@
     if (!el || !navigator.clipboard) return;
     navigator.clipboard.writeText(el.textContent).then(() => {
       const t = b.textContent;
-      b.textContent = "Copied";
+      b.textContent = b.dataset.copied || "Copied";
       setTimeout(() => { b.textContent = t; }, 1600);
     }).catch(() => {});
   }));
@@ -270,7 +306,7 @@
       });
     };
     link();
-    sel.addEventListener("change", () => { try { localStorage.setItem("mpj-lang", sel.value); } catch { /* this visit only */ } link(); });
+    sel.addEventListener("change", () => { try { localStorage.setItem("mpj-lang", sel.value); } catch { /* this visit only */ } location.reload(); });
     return;
   }
   sel.addEventListener("change", () => {
@@ -342,7 +378,7 @@
     const c = e.target.closest("[data-cite-text]");
     if (c) {
       const t = c.dataset.citeText, old = c.innerHTML;
-      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(() => {}).finally(() => { c.textContent = "Copied"; setTimeout(() => { c.innerHTML = old; }, 1600); });
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(() => {}).finally(() => { c.textContent = window.mpjT("copied"); setTimeout(() => { c.innerHTML = old; }, 1600); });
     }
   });
 })();

@@ -105,6 +105,7 @@ export function publishedRecords(app, now) {
       reproducible: templates.some((t) => t.primary),
       reproduced: app.reproduced.has(key),
       brief: brief ? String(brief.en || "") : "",
+      briefs: brief ? Object.fromEntries(LANGS.filter((l) => brief[l]).map((l) => [l, String(brief[l])])) : {},
       cover,
       figs,
       pdf,

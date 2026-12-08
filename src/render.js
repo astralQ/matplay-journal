@@ -1,6 +1,7 @@
 // HTML of the site's pages, from published records only (src/published.js).
 import { JOURNAL_TITLE, LICENSE, PUBLISHER, PUBLISHER_ADDRESS, PUBLISHER_FULL } from "./config.js";
-import { abstractOf, doiOf, isRefs, landingUrlOf, refParts } from "./doi.js";
+import { abstractOf, doiOf, isAbstract, isRefs, landingUrlOf, refParts } from "./doi.js";
+import { UI, t } from "./i18n.js";
 
 export const LANG_LABEL = { en: "English", ko: "한국어", zh: "简体中文", ja: "日本語" };
 export const LANG_ORDER = ["en", "ko", "zh", "ja"];
@@ -15,9 +16,8 @@ const MT_NOTE = {
 };
 const ORIGINAL_LINK = { ko: "영어 원문", zh: "英文原文", ja: "英語の原文", de: "Englisches Original" };
 
-export const TAGLINE = "Written by MatPlay AI: it picks the topic, runs the computations, and writes the paper";
+export const TAGLINE = UI.tagline.en;
 const DESCRIPTION = "Open-access computational materials studies run in MatPlay, published daily by astralQ.";
-const ENV_NOTE = "Results computed at publication and results computed today can differ with the computational environment (engine and model versions, default settings, database). A reproduction runs in the current environment.";
 
 /** The fixed disclosure line of a paper page. Never "peer review". */
 export const disclosureOf = (rec) => (rec.reproduced
@@ -113,20 +113,47 @@ export function makeRenderer(ctx) {
     return `<div class="${cls}"${style ? ` style="${style}"` : ""}>${inner}</div>`;
   };
 
+  // ---- Words in the reader's language ----
+  // A paper's title and card summary in `l`: its translation, else English. A language without a
+  // written summary takes the first sentences of the translated abstract.
+  const titleOf = (r, l) => (l === "en" ? r.title : r.translations[l]?.title || r.title);
+  const briefOf = (r, l) => {
+    if (l === "en" || !r.brief) return r.brief;
+    if (r.briefs?.[l]) return r.briefs[l];
+    const i = r.sections.findIndex(isAbstract);
+    const sec = i >= 0 ? r.translations[l]?.sections?.[i] : null;
+    const text = sec ? sec.blocks.filter((b) => b.t === "p").map((b) => b.text).join(" ").replace(/\s+/g, " ").trim() : "";
+    if (!text) return r.brief;
+    let out = "";
+    for (const part of text.split(/(?<=[\u3002\uff0e.!?\uff01\uff1f])\s*/u)) {
+      if (out && out.length + part.length > 150) break;
+      out += part;
+      if (out.length >= 90) break;
+    }
+    return out || text.slice(0, 150);
+  };
+  // On the paper list (one page for every language) each piece is written in all languages and the
+  // page shows the reader's (assets/site.js); elsewhere the page's own language is written.
+  const each = (fn) => LANG_ORDER.map((l) => `<span data-l="${l}"${l === "en" ? "" : " hidden"}>${fn(l)}</span>`).join("");
+  const word = (lang, k) => (lang ? esc(t(lang, k)) : `<span data-i18n="${k}">${esc(t("en", k))}</span>`);
+
   // ---- Cover card ----
   const arrow = `<svg width="19" height="8" viewBox="0 0 19 8" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0.75 4H18M14.75 0.9L18 4L14.75 7.1"/></svg>`;
   const continuing = (s) => s.replace(/[.\u3002\s]+$/u, "") + "\u2026";
-  const card = (r) => {
+  const card = (r, lang = null) => {
         const of = (g) => r.tags.filter((t) => t.group === g).map((t) => t.name).join("|");
     const hay = [r.title, ...Object.values(r.translations).map((t) => t.title), r.comp, r.num, `no.${r.num}`, ...r.tags.map((t) => t.name), ...r.keywords, r.brief].join(" ").toLowerCase();
-    return `<a class="teo-cov${r.brief ? " flips" : ""}" href="${paperPath(r.key)}" data-hay="${esc(hay)}" data-field="${esc(of("field"))}" data-material="${esc(of("material"))}" data-node="${esc(of("node"))}" data-track="${esc(r.track || "")}" data-num="${Number(r.num)}" data-title="${esc(String(r.title).replace(/<[^>]+>/g, "").toLowerCase())}" data-langs="${LANG_ORDER.filter((l) => l !== "en" && r.translations[l]).join(" ")}">`
+    const href = lang && lang !== "en" && r.translations[lang] ? paperPath(r.key, lang) : paperPath(r.key);
+    const title = lang ? F(titleOf(r, lang)) : each((l) => F(titleOf(r, l)));
+    const brief = r.brief ? (lang ? F(continuing(briefOf(r, lang))) : each((l) => F(continuing(briefOf(r, l))))) : "";
+    return `<a class="teo-cov${r.brief ? " flips" : ""}" href="${href}" data-hay="${esc(hay)}" data-field="${esc(of("field"))}" data-material="${esc(of("material"))}" data-node="${esc(of("node"))}" data-track="${esc(r.track || "")}" data-num="${Number(r.num)}" data-title="${esc(String(r.title).replace(/<[^>]+>/g, "").toLowerCase())}" data-langs="${LANG_ORDER.filter((l) => l !== "en" && r.translations[l]).join(" ")}">`
       + `<div class="f-in"><div class="f-face f-front" style="background:${coverColor(r)}">`
       + `<div class="c-top"><span>No.${r.num}</span></div>`
       + coverImg(r)
-      + `<div class="c-title">${F(r.title)}</div>`
+      + `<div class="c-title">${title}</div>`
       + `<div class="c-tags">${r.tags.map((t) => `<span class="c-tag">${esc(tagLabel(t))}</span>`).join("")}</div>`
       + `<div class="c-bot"><span>${r.date}</span></div></div>`
-      + (r.brief ? `<div class="f-face f-back" style="background:${coverColor(r)}" aria-hidden="true"><div class="c-top"><span>No.${r.num}</span></div><p class="c-brief">${F(continuing(r.brief))}</p><span class="c-read">Read more ${arrow}</span></div>` : "")
+      + (r.brief ? `<div class="f-face f-back" style="background:${coverColor(r)}" aria-hidden="true"><div class="c-top"><span>No.${r.num}</span></div><p class="c-brief">${brief}</p><span class="c-read">${word(lang, "readMore")} ${arrow}</span></div>` : "")
       + `</div></a>`;
   };
 
@@ -155,7 +182,7 @@ ${head}<link rel="preconnect" href="https://fonts.googleapis.com">
 <body>
 <header class="top"><div class="wrap">
 ${nav === "papers" ? "" : '<a class="brand" href="/"><img src="/matplay-logo.png" alt="" width="36" height="36"><span><em>MatPlay</em> Journal</span></a>'}
-<span class="top-r"><span class="lang-sel" title="Language"><i class="ti ti-world" aria-hidden="true"></i><select id="lang-sel" aria-label="Language"${paper ? ` data-paper="${paper.key}"` : ""}>${LANG_ORDER.map((l) => `<option value="${l}" lang="${HTML_LANG[l]}"${l === lang ? " selected" : ""}${paper && !paper.langs.includes(l) ? " disabled" : ""}>${LANG_LABEL[l]}</option>`).join("")}</select><i class="ti ti-chevron-down" aria-hidden="true"></i></span></span>
+<span class="top-r"><span class="lang-sel" title="${esc(t(lang, "language"))}"><i class="ti ti-world" aria-hidden="true"></i><select id="lang-sel" aria-label="${esc(t(lang, "language"))}"${paper ? ` data-paper="${paper.key}"` : ""}>${LANG_ORDER.map((l) => `<option value="${l}" lang="${HTML_LANG[l]}"${l === lang ? " selected" : ""}${paper && !paper.langs.includes(l) ? " disabled" : ""}>${LANG_LABEL[l]}</option>`).join("")}</select><i class="ti ti-chevron-down" aria-hidden="true"></i></span></span>
 </div></header>
 <main><div class="wrap">
 ${body}
@@ -163,10 +190,10 @@ ${body}
 <footer class="foot"><div class="wrap foot-row">
 <div class="foot-co"><strong>${PUBLISHER_FULL.toUpperCase()}</strong><span>${PUBLISHER_ADDRESS}</span></div>
 <div class="foot-r">
-<nav class="foot-nav"><a href="/policies/"${nav === "policies" ? ' class="on"' : ""}>Policies</a></nav>
+<nav class="foot-nav"><a href="/policies/"${nav === "policies" ? ' class="on"' : ""}>${nav === "papers" && !paper ? word(null, "policies") : esc(t(lang, "policies"))}</a></nav>
 <span class="foot-cp">&copy; ${new Date().getUTCFullYear()} astralQ Inc. All rights reserved.</span>
 </div></div></footer>
-<button class="to-top" id="to-top" type="button" aria-label="Back to top" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15V3M3.5 8.5L9 3l5.5 5.5"/></svg></button>
+<button class="to-top" id="to-top" type="button" aria-label="${esc(t(lang, "backTop"))}"${nav === "papers" && !paper ? ' data-i18n-aria="backTop"' : ""} hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15V3M3.5 8.5L9 3l5.5 5.5"/></svg></button>
 </body>
 </html>
 `;
@@ -175,24 +202,24 @@ ${body}
   const indexPage = (records) => {
     const uniq = (g) => [...new Set(records.flatMap((r) => r.tags.filter((t) => t.group === g).map((t) => t.name)))].sort((a, b) => a.localeCompare(b));
     const tracks = [...new Set(records.map((r) => r.track).filter(Boolean))].sort();
-    const sel = (key, label, opts) => (opts.length ? `<select data-filter="${key}" aria-label="${label}"><option value="">${label}</option>${opts.map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}</select>` : "");
+    const sel = (key, k, opts) => (opts.length ? `<select data-filter="${key}" aria-label="${t("en", k)}" data-i18n-aria="${k}"><option value="" data-i18n="${k}">${t("en", k)}</option>${opts.map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}</select>` : "");
     const issn = config.JOURNAL_ISSN ? `ISSN ${esc(config.JOURNAL_ISSN)}` : "ISSN pending";
-    const body = `<div class="teo-mast"><img class="mast-logo" src="/matplay-logo.png" alt="" width="56" height="56"><div class="mast-t"><b><em>MatPlay</em> Journal</b><span>${esc(TAGLINE)}</span></div></div>
+    const body = `<div class="teo-mast"><img class="mast-logo" src="/matplay-logo.png" alt="" width="56" height="56"><div class="mast-t"><b><em>MatPlay</em> Journal</b><span data-i18n="tagline">${esc(TAGLINE)}</span></div></div>
 ${config.JOURNAL_ISSN ? `<div class="strip"><span>${issn}</span></div>` : ""}
 <div class="tools">
-${sel("field", "All fields", uniq("field"))}
-${sel("material", "All materials", uniq("material"))}
-${sel("node", "All calculations", uniq("node"))}
-${sel("track", "All tracks", tracks)}
-<button class="clear" id="clear" type="button" hidden>Clear all</button>
-<label class="teo-search"><i class="ti ti-search"></i><input id="q" type="search" placeholder="Search papers" aria-label="Search papers" autocomplete="off"></label>
-<span class="views" role="group" aria-label="View"><button type="button" data-view="grid" aria-label="Card view" title="Card view"><i class="ti ti-layout-grid"></i></button><button type="button" data-view="list" aria-label="List view" title="List view"><i class="ti ti-list"></i></button></span>
+${sel("field", "allFields", uniq("field"))}
+${sel("material", "allMaterials", uniq("material"))}
+${sel("node", "allCalcs", uniq("node"))}
+${sel("track", "allTracks", tracks)}
+<button class="clear" id="clear" type="button" data-i18n="clearAll" hidden>Clear all</button>
+<label class="teo-search"><i class="ti ti-search"></i><input id="q" type="search" placeholder="Search papers" aria-label="Search papers" data-i18n-ph="search" data-i18n-aria="search" autocomplete="off"></label>
+<span class="views" role="group" aria-label="View"><button type="button" data-view="grid" aria-label="Card view" title="Card view" data-i18n-aria="cardView" data-i18n-title="cardView"><i class="ti ti-layout-grid"></i></button><button type="button" data-view="list" aria-label="List view" title="List view" data-i18n-aria="listView" data-i18n-title="listView"><i class="ti ti-list"></i></button></span>
 </div>
-<div class="sortbar"><div class="chips" id="chips" hidden></div><span class="sort-l">Sort by</span><select id="sort" aria-label="Sort by"><option value="">Newest first</option><option value="old">Oldest first</option><option value="title">Title (A–Z)</option></select></div>
+<div class="sortbar"><div class="chips" id="chips" hidden></div><span class="sort-l" data-i18n="sortBy">Sort by</span><select id="sort" aria-label="Sort by" data-i18n-aria="sortBy"><option value="" data-i18n="newest">Newest first</option><option value="old" data-i18n="oldest">Oldest first</option><option value="title" data-i18n="titleAZ">Title (A–Z)</option></select></div>
 <div class="grid" id="papers">
-${records.map(card).join("\n")}
+${records.map((r) => card(r)).join("\n")}
 </div>
-<div class="teo-empty" id="empty" hidden>No papers match.</div>
+<div class="teo-empty" id="empty" data-i18n="noMatch" hidden>No papers match.</div>
 <nav class="pager" id="pager" aria-label="Pages" hidden></nav>`;
     const head = `<meta property="og:type" content="website">\n`;
     return shell({ title: `${JOURNAL_TITLE}: computational materials studies`, description: DESCRIPTION, path: "/", head, body, nav: "papers" });
@@ -200,6 +227,7 @@ ${records.map(card).join("\n")}
 
   // ---- Paper ----
   const figNum = (b, i) => { const m = /^\s*Fig(?:ure|\.)?\s*(\d+)/i.exec(b.caption || ""); return m ? m[1] : String(i); };
+  let pageLang = "en";
   const figHtml = (r, b, i) => {
     const f = r.figs.get(b.src);
     if (!f) return "";
@@ -207,7 +235,7 @@ ${records.map(card).join("\n")}
     const wh = f.size ? ` width="${f.size.w}" height="${f.size.h}"` : "";
     const link = `${landingUrlOf(r.key, ORIGIN)}#fig-${n}`;
     const cite = `${PUBLISHER}, ${JOURNAL_TITLE} No. ${r.num}, Figure ${n}. ${link} (${LICENSE.name})`;
-    return `<figure id="fig-${n}"><button type="button" class="zoom" data-zoom aria-label="Enlarge figure ${n}"><img src="/fig/${f.hash}.png"${wh} alt="${esc(b.caption ? b.caption.slice(0, 160) : "Figure " + n)}" loading="lazy"></button>${b.caption ? `<figcaption>${F(b.caption)}</figcaption>` : ""}<div class="fig-act"><button type="button" data-cite-text="${esc(cite)}"><i class="ti ti-quote" aria-hidden="true"></i>Cite this figure</button><a href="#fig-${n}" aria-label="Link to figure ${n}"><i class="ti ti-link" aria-hidden="true"></i>Link</a></div></figure>`;
+    return `<figure id="fig-${n}"><button type="button" class="zoom" data-zoom aria-label="Enlarge figure ${n}"><img src="/fig/${f.hash}.png"${wh} alt="${esc(b.caption ? b.caption.slice(0, 160) : "Figure " + n)}" loading="lazy"></button>${b.caption ? `<figcaption>${F(b.caption)}</figcaption>` : ""}<div class="fig-act"><button type="button" data-cite-text="${esc(cite)}"><i class="ti ti-quote" aria-hidden="true"></i>${esc(t(pageLang, "citeFig"))}</button><a href="#fig-${n}" aria-label="${esc(t(pageLang, "link"))} ${n}"><i class="ti ti-link" aria-hidden="true"></i>${esc(t(pageLang, "link"))}</a></div></figure>`;
   };
   let figCount = 0;
   const blockHtml = (r, b, refs) => {
@@ -247,12 +275,12 @@ ${records.map(card).join("\n")}
     return s.length <= 300 ? s : s.slice(0, 297).replace(/\s+\S*$/, "") + "\u2026";
   };
 
-  const glance = (r, shown) => {
+  const glance = (r, shown, lang) => {
     if (!r.brief) return "";
     const first = shown.sections.flatMap((x) => x.blocks).find((x) => x.t === "fig" && r.figs.get(x.src));
     const f = first && r.figs.get(first.src);
     const n = first ? figNum(first, 1) : "";
-    return `<aside class="glance" aria-label="At a glance">${f ? `<a class="g-fig" href="#fig-${n}"><img src="/fig/${f.hash}.png" alt="" loading="lazy"></a>` : ""}<div class="g-txt"><div class="s-lbl">At a glance</div><p>${F(r.brief)}</p></div></aside>`;
+    return `<aside class="glance" aria-label="${esc(t(lang, "atGlance"))}">${f ? `<a class="g-fig" href="#fig-${n}"><img src="/fig/${f.hash}.png" alt="" loading="lazy"></a>` : ""}<div class="g-txt"><div class="s-lbl">${esc(t(lang, "atGlance"))}</div><p>${F(briefOf(r, lang))}</p></div></aside>`;
   };
   const paperPage = (r, lang, related) => {
     const tr = lang === "en" ? null : r.translations[lang];
@@ -261,56 +289,57 @@ ${records.map(card).join("\n")}
     const doi = doiOfRec(r);
     const path = paperPath(r.key, lang);
     figCount = 0;
+    pageLang = lang;
     const secs = shown.sections.map((s, i) => ({ id: `sec-${i + 1}`, title: s.title, html: s.blocks.map((b) => blockHtml(r, b, isRefs(r.sections[i] || s))).join("\n") }));
     if (r.si.length || r.scope) {
       secs.push({
-        id: "si", title: "Supplementary Information",
+        id: "si", title: t(lang, "si"),
         html: `<div class="teo-si">${r.si.map((it) => `<figure><h3>${F(it.role)}</h3>${diagramSvg(it.layout, it.role)}${it.note ? `<figcaption class="si-note">${F(it.note)}</figcaption>` : ""}</figure>`).join("")}${r.scope ? `<p>${F(r.scope)}</p>` : ""}</div>`,
       });
     }
     const reproduce = `${APP}/apps?paper=${encodeURIComponent(r.key)}&reproduce=1`;
     const badges = [
-      r.track ? `<span class="badge">Track ${esc(r.track)}</span>` : "",
+      r.track ? `<span class="badge">${esc(t(lang, "track"))} ${esc(r.track)}</span>` : "",
       
     ].join("");
-    const notices = (ctx.notices[r.key] || []).map((n) => `<div class="notice"><b>Notice, ${esc(n.date)}.</b> ${F(n.text)}</div>`).join("");
+    const notices = (ctx.notices[r.key] || []).map((n) => `<div class="notice"><b>${esc(t(lang, "notice"))}, ${esc(n.date)}.</b> ${F(n.text)}</div>`).join("");
     const vl = verList(r);
     const cur = verOf(r);
-    const versionBlock = cur > 1 ? `<div class="vers"><div><b>Version ${cur}</b> &middot; ${esc(vl[vl.length - 1].date)}${vl[vl.length - 1].summary ? ` &mdash; ${F(vl[vl.length - 1].summary)}` : ""}</div>${vl.length > 1 ? `<div class="vers-list">Earlier changes: ${vl.slice(0, -1).map((v) => `<span>v${v.version} (${esc(v.date)})${v.summary ? ": " + F(v.summary) : ""}</span>`).join("")}</div>` : ""}</div>` : "";
+    const versionBlock = cur > 1 ? `<div class="vers"><div><b>${esc(t(lang, "version"))} ${cur}</b> &middot; ${esc(vl[vl.length - 1].date)}${vl[vl.length - 1].summary ? ` &mdash; ${F(vl[vl.length - 1].summary)}` : ""}</div>${vl.length > 1 ? `<div class="vers-list">${esc(t(lang, "earlier"))} ${vl.slice(0, -1).map((v) => `<span>v${v.version} (${esc(v.date)})${v.summary ? ": " + F(v.summary) : ""}</span>`).join("")}</div>` : ""}</div>` : "";
     const main = `<div class="badges">${badges}</div>
-<div class="teo-meta"><b>MATPLAY JOURNAL</b><span>No.${r.num}</span><span>Published ${r.date}</span></div>
+<div class="teo-meta"><b>MATPLAY JOURNAL</b><span>No.${r.num}</span><span>${esc(t(lang, "published"))} ${r.date}</span></div>
 ${versionBlock}<h1>${F(shown.title)}</h1>
-<p class="byline">${PUBLISHER} <span style="color:var(--tx3)">(organization)</span> &middot; ${JOURNAL_TITLE} No.${r.num}</p>
+<p class="byline">${PUBLISHER} <span style="color:var(--tx3)">${esc(t(lang, "organization"))}</span> &middot; ${JOURNAL_TITLE} No.${r.num}</p>
 ${doi ? `<p class="doi">DOI <a href="https://doi.org/${esc(doi)}">https://doi.org/${esc(doi)}</a></p>` : ""}
-<p class="teo-status"><b>${esc(disclosureOf(r))}</b> Computational results; no experimental validation.</p>
+<p class="teo-status"><b>${esc(t(lang, r.reproduced ? "discRepro" : "discReview"))}</b> ${esc(t(lang, "noExp"))}</p>
 ${notices}${tr ? `<div class="teo-mt" lang="${HTML_LANG[lang]}"><i class="ti ti-language" aria-hidden="true"></i><span>${esc(MT_NOTE[lang])} <a href="${paperPath(r.key)}" lang="en" style="color:var(--accent)">${esc(ORIGINAL_LINK[lang])}</a></span></div>` : ""}
 <div class="teo-dtags">${r.tags.map((t) => `<a class="teo-hash" href="${tagHref(t)}">${esc(tagLabel(t))}</a>`).join("")}</div>
-${glance(r, shown)}
+${glance(r, shown, lang)}
 <article class="teo-body">
 ${secs.map((s) => `<section id="${s.id}"><h2>${F(s.title)}</h2>\n${s.html}</section>`).join("\n")}
 </article>
-${related.length ? `<div class="teo-rel" id="related"><h2>Related papers</h2><div class="grid">${related.map(card).join("")}</div></div>` : ""}`;
+${related.length ? `<div class="teo-rel" id="related"><h2>${esc(t(lang, "related"))}</h2><div class="grid">${related.map((x) => card(x, lang)).join("")}</div></div>` : ""}`;
     const credit = creditOf(r);
     const side = `<aside class="teo-side">
 ${coverImg(r, "c-img", `background:${coverColor(r)};color:#fff`)}
 <div class="acts">
-${r.reproducible ? `<a class="mbtn primary" href="${esc(reproduce)}" target="_blank" rel="noopener"><i class="ti ti-player-play"></i>Reproduce in MatPlay<i class="ti ti-external-link ext"></i></a>` : ""}
-${r.pdf ? `<a class="mbtn" href="/pdf/${r.pdf}.pdf" download="MatPlay-Journal-No${r.num}.pdf"><i class="ti ti-download"></i>PDF${tr ? ' <span style="opacity:.7">(English)</span>' : ""}</a>` : ""}
-<details class="cite"><summary><i class="ti ti-quote"></i>Cite<i class="ti ti-chevron-down chev"></i></summary><div class="cite-in">
-<p class="cite-note">Please credit the source when you cite or reuse this paper (${LICENSE.name}).</p>
-<div class="cite-h">Citation<button type="button" data-copy="cite-plain">Copy</button></div><pre class="plain" id="cite-plain">${esc(plainCite(r))}</pre>
-<div class="cite-dl">Download: <a href="/papers/${r.key}/cite.bib" download="MatPlay-Journal-No${r.num}.bib">BibTeX</a><a href="/papers/${r.key}/cite.ris" download="MatPlay-Journal-No${r.num}.ris">RIS</a></div>
+${r.reproducible ? `<a class="mbtn primary" href="${esc(reproduce)}" target="_blank" rel="noopener"><i class="ti ti-player-play"></i>${esc(t(lang, "reproduce"))}<i class="ti ti-external-link ext"></i></a>` : ""}
+${r.pdf ? `<a class="mbtn" href="/pdf/${r.pdf}.pdf" download="MatPlay-Journal-No${r.num}.pdf"><i class="ti ti-download"></i>PDF${tr ? ` <span style="opacity:.7">${esc(t(lang, "english"))}</span>` : ""}</a>` : ""}
+<details class="cite"><summary><i class="ti ti-quote"></i>${esc(t(lang, "cite"))}<i class="ti ti-chevron-down chev"></i></summary><div class="cite-in">
+<p class="cite-note">${esc(t(lang, "citeNote", { lic: LICENSE.name }))}</p>
+<div class="cite-h">${esc(t(lang, "citation"))}<button type="button" data-copy="cite-plain" data-copied="${esc(t(lang, "copied"))}">${esc(t(lang, "copy"))}</button></div><pre class="plain" id="cite-plain">${esc(plainCite(r))}</pre>
+<div class="cite-dl">${esc(t(lang, "download"))} <a href="/papers/${r.key}/cite.bib" download="MatPlay-Journal-No${r.num}.bib">BibTeX</a><a href="/papers/${r.key}/cite.ris" download="MatPlay-Journal-No${r.num}.ris">RIS</a></div>
 </div></details>
-${r.reproducible ? `<p class="env">${esc(ENV_NOTE)}</p>` : ""}
+${r.reproducible ? `<p class="env">${esc(t(lang, "env"))}</p>` : ""}
 </div>
-<div class="toc-box"><div class="s-lbl">Contents</div><ul class="toc">${secs.map((s) => `<li><a href="#${s.id}">${F(s.title)}</a></li>`).join("")}${related.length ? `<li><a href="#related">Related papers</a></li>` : ""}</ul></div>
-${r.keywords.length ? `<div><div class="s-lbl">Keywords</div><div class="teo-kw">${r.keywords.map((k) => `<a href="/?q=${encodeURIComponent(k)}" title="Papers with this keyword">${F(k)}</a>`).join("")}</div></div>` : ""}
+<div class="toc-box"><div class="s-lbl">${esc(t(lang, "contents"))}</div><ul class="toc">${secs.map((s) => `<li><a href="#${s.id}">${F(s.title)}</a></li>`).join("")}${related.length ? `<li><a href="#related">${esc(t(lang, "related"))}</a></li>` : ""}</ul></div>
+${r.keywords.length ? `<div><div class="s-lbl">${esc(t(lang, "keywords"))}</div><div class="teo-kw">${r.keywords.map((k) => `<a href="/?q=${encodeURIComponent(k)}" title="${esc(t(lang, "kwTitle"))}">${F(k)}</a>`).join("")}</div></div>` : ""}
 </aside>`;
     const alt = langs.map((l) => `<link rel="alternate" hreflang="${HTML_LANG[l]}" href="${ORIGIN}${paperPath(r.key, l)}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${ORIGIN}${paperPath(r.key)}">\n`;
     const meta = lang === "en" ? citationMetaOf(r).map(([n, c]) => `<meta name="${n}" content="${esc(c)}">`).join("\n") + "\n" : "";
     const og = `<meta property="og:type" content="article">\n<meta property="article:published_time" content="${new Date(r.at).toISOString()}">\n`
       + (r.cover.kind === "fig" && r.figs.get(r.cover.src) ? `<meta property="og:image" content="${ORIGIN}/fig/${r.figs.get(r.cover.src).hash}.png">\n` : "");
-    const body = `<a class="teo-back" href="/"><i class="ti ti-arrow-left"></i>All papers</a>
+    const body = `<a class="teo-back" href="/"><i class="ti ti-arrow-left"></i>${esc(t(lang, "allPapers"))}</a>
 <div class="teo-det"><div>${main}</div>${side}</div>`;
     return shell({ title: `${shown.title} | ${JOURNAL_TITLE} No.${r.num}`, description: lang === "en" ? descriptionOf(r) : shown.title, path, lang, head: meta + alt + og, body, nav: "papers", paper: { key: r.key, langs } });
   };

@@ -5,6 +5,7 @@ import { ROOT, loadConfig } from "./config.js";
 import { loadApp } from "./app.js";
 import { hashOf, publishedRecords } from "./published.js";
 import { LANG_ORDER, makeRenderer } from "./render.js";
+import { UI } from "./i18n.js";
 import { ELCOL } from "./structure.js";
 
 const write = (file, data) => {
@@ -27,7 +28,7 @@ export async function build({ appPath, now, out = path.join(ROOT, "dist"), confi
   // Static assets, named by content so they can be cached for good.
   const css = fs.readFileSync(path.join(ROOT, "assets", "site.css"));
   // The app's element colours and the cover zoom go into the page script.
-  const js = fs.readFileSync(path.join(ROOT, "assets", "site.js"), "utf8").replace("__ELCOL__", JSON.stringify(ELCOL)).replace("__ZOOM__", "0.78");
+  const js = fs.readFileSync(path.join(ROOT, "assets", "site.js"), "utf8").replace("__ELCOL__", JSON.stringify(ELCOL)).replace("__ZOOM__", "0.78").replace("__I18N__", JSON.stringify(UI));
   const assets = { css: `/assets/site.${hashOf(css).slice(0, 12)}.css`, js: `/assets/site.${hashOf(js).slice(0, 12)}.js` };
   put(assets.css, css);
   put(assets.js, js);
