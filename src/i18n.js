@@ -54,7 +54,6 @@ export const UI = {
   },
   atGlance: { en: "At a glance", ko: "한눈에 보기", zh: "概览", ja: "概要" },
   reproduce: { en: "Reproduce in MatPlay", ko: "MatPlay에서 재현", zh: "在 MatPlay 中复现", ja: "MatPlay で再現" },
-  english: { en: "(English)", ko: "(영문)", zh: "（英文）", ja: "（英語）" },
   cite: { en: "Cite", ko: "인용", zh: "引用", ja: "引用" },
   citeNote: {
     en: "Please credit the source when you cite or reuse this paper ({lic}).",

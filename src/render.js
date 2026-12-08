@@ -324,7 +324,7 @@ ${related.length ? `<div class="teo-rel" id="related"><h2>${esc(t(lang, "related
 ${coverImg(r, "c-img", `background:${coverColor(r)};color:#fff`)}
 <div class="acts">
 ${r.reproducible ? `<a class="mbtn primary" href="${esc(reproduce)}" target="_blank" rel="noopener"><i class="ti ti-player-play"></i>${esc(t(lang, "reproduce"))}<i class="ti ti-external-link ext"></i></a>` : ""}
-${r.pdf ? `<a class="mbtn" href="/pdf/${r.pdf}.pdf" download="MatPlay-Journal-No${r.num}.pdf"><i class="ti ti-download"></i>PDF${tr ? ` <span style="opacity:.7">${esc(t(lang, "english"))}</span>` : ""}</a>` : ""}
+${r.pdf ? `<a class="mbtn" href="/pdf/${r.pdf}.pdf" download="MatPlay-Journal-No${r.num}.pdf"><i class="ti ti-download"></i>PDF</a>` : ""}
 <details class="cite"><summary><i class="ti ti-quote"></i>${esc(t(lang, "cite"))}<i class="ti ti-chevron-down chev"></i></summary><div class="cite-in">
 <p class="cite-note">${esc(t(lang, "citeNote", { lic: LICENSE.name }))}</p>
 <div class="cite-h">${esc(t(lang, "citation"))}<button type="button" data-copy="cite-plain" data-copied="${esc(t(lang, "copied"))}">${esc(t(lang, "copy"))}</button></div><pre class="plain" id="cite-plain">${esc(plainCite(r))}</pre>
