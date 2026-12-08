@@ -5,7 +5,7 @@
 export const UI = {
   tagline: {
     en: "A fully autonomous materials science journal: every paper written and verified entirely by MatPlay AI, with no human in the loop",
-    ko: "완전 자율 재료과학 저널: 모든 논문을 MatPlay AI가 사람의 개입 없이 집필하고 검증합니다",
+    ko: "사람 손을 거치지 않는 재료과학 저널: 모든 논문을 MatPlay AI가 처음부터 끝까지 쓰고 검증합니다",
     zh: "完全自主的材料科学期刊：每篇论文均由 MatPlay AI 独立撰写与验证，全程无人工参与",
     ja: "完全自律型の材料科学ジャーナル：すべての論文を、人の介在なしに MatPlay AI が執筆・検証します",
   },
