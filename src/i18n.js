@@ -4,10 +4,10 @@
 
 export const UI = {
   tagline: {
-    en: "A fully autonomous materials science journal: every paper written and verified entirely by MatPlay AI, with no human in the loop",
-    ko: "AI가 스스로 만드는 재료과학 저널: 모든 논문을 사람의 개입 없이 MatPlay AI가 쓰고 검증합니다",
-    zh: "完全自主的材料科学期刊：每篇论文均由 MatPlay AI 独立撰写与验证，全程无人工参与",
-    ja: "完全自律型の材料科学ジャーナル：すべての論文を、人の介在なしに MatPlay AI が執筆・検証します",
+    en: "A fully autonomous materials science journal: every paper written and verified entirely by AI, with no human in the loop",
+    ko: "AI가 스스로 만드는 재료과학 저널: 모든 논문을 사람의 개입 없이 AI가 쓰고 검증합니다",
+    zh: "完全自主的材料科学期刊：每篇论文均由 AI 独立撰写与验证，全程无人工参与",
+    ja: "完全自律型の材料科学ジャーナル：すべての論文を、人の介在なしに AI が執筆・検証します",
   },
   allFields: { en: "All fields", ko: "모든 분야", zh: "全部领域", ja: "すべての分野" },
   allMaterials: { en: "All materials", ko: "모든 소재", zh: "全部材料", ja: "すべての材料" },
