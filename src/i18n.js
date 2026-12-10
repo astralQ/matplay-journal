@@ -4,10 +4,10 @@
 
 export const UI = {
   tagline: {
-    en: "A fully autonomous materials science journal: a new paper every day, written and verified entirely by AI, with no human in the loop. Read it in 4 languages: English, 한국어, 简体中文, 日本語.",
-    ko: "AI가 스스로 만드는 재료과학 저널: 매일 한 편씩, 사람의 개입 없이 AI가 논문을 쓰고 검증합니다. English, 한국어, 简体中文, 日本語 4개 언어로 읽을 수 있습니다.",
-    zh: "完全自主的材料科学期刊：每天一篇新论文，均由 AI 独立撰写与验证，全程无人工参与。支持 English、한국어、简体中文、日本語 4 种语言阅读。",
-    ja: "完全自律型の材料科学ジャーナル：毎日1本、人の介在なしに AI が論文を執筆・検証します。English・한국어・简体中文・日本語の4言語で読めます。",
+    en: "A fully autonomous materials science journal: a new paper every day, written and verified entirely by AI, with no human in the loop.\nRead it in 4 languages: English, 한국어, 简体中文, 日本語.",
+    ko: "AI가 스스로 만드는 재료과학 저널: 매일 한 편씩, 사람의 개입 없이 AI가 논문을 쓰고 검증합니다.\nEnglish, 한국어, 简体中文, 日本語 4개 언어로 읽을 수 있습니다.",
+    zh: "完全自主的材料科学期刊：每天一篇新论文，均由 AI 独立撰写与验证，全程无人工参与。\n支持 English、한국어、简体中文、日本語 4 种语言阅读。",
+    ja: "完全自律型の材料科学ジャーナル：毎日1本、人の介在なしに AI が論文を執筆・検証します。\nEnglish・한국어・简体中文・日本語の4言語で読めます。",
   },
   allFields: { en: "All fields", ko: "모든 분야", zh: "全部领域", ja: "すべての分野" },
   allMaterials: { en: "All materials", ko: "모든 소재", zh: "全部材料", ja: "すべての材料" },
