@@ -31,10 +31,10 @@ main{padding:0 0 40px;flex:1 0 auto}
 .teo-mast{display:flex;align-items:center;gap:12px;margin:6px 0 56px;flex-wrap:wrap}
 .teo-mast b{font-family:var(--font-sans);font-size:30px;font-weight:600;letter-spacing:.01em}
 .teo-mast b em{font-style:normal;color:var(--accent)}
-.teo-mast .mast-t{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:64px;flex:1 1 0;min-width:0}
-.teo-mast .mast-logo{width:64px;height:64px;flex:none}
+.teo-mast .mast-t{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-height:74px;flex:1 1 0;min-width:0}
+.teo-mast .mast-logo{width:74px;height:74px;flex:none}
 .teo-mast b{line-height:1}
-.teo-mast .mast-t span{color:var(--mast);font-size:var(--fs-subhead);line-height:1.2;white-space:pre-line}
+.teo-mast .mast-t span{color:var(--mast);font-size:var(--fs-subhead);line-height:1.4;white-space:pre-line}
 .strip{display:flex;flex-wrap:wrap;gap:6px 0;color:var(--tx3);font-size:var(--fs-small);letter-spacing:.02em;margin:0 0 26px}
 .strip span+span::before{content:"\00b7";margin:0 10px;color:var(--tx3)}
 .strip a{color:var(--tx2);text-decoration:none}.strip a:hover{color:var(--tx)}
@@ -239,7 +239,7 @@ details.cite[open] summary .chev{transform:rotate(180deg)}
 .grid.list .c-bot span:last-child{text-align:right}
 @media (max-width:900px){.grid.list .teo-cov .f-face{grid-template-columns:52px minmax(0,1fr) 88px}.grid.list .c-tags,.grid.list .c-bot span:last-child{display:none}}
 
-.teo-mast+.strip{margin-left:76px}
+.teo-mast+.strip{margin-left:86px}
 @media (max-width:760px){.teo-mast+.strip{margin-left:0}}
 
 .cite-note{margin:0 0 12px;color:var(--tx2);font-size:var(--fs-small);line-height:1.6}
