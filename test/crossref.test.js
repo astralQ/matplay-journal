@@ -104,7 +104,7 @@ test("a configured deposit sends the due papers in one upload and reports failur
   assert.equal(sent[0].form.get("operation"), "doMDUpload");
   assert.equal(sent[0].form.get("login_id"), "user");
   const xml = await sent[0].form.get("fname").text();
-  assert.match(xml, /mpj\.072/);
+  assert.match(xml, new RegExp(`mpj\\.${r.deposited[0].padStart(3, "0")}`));
   const bad = await runDeposit({ cfg, records, now: ALL_OUT, fetch: async () => new Response("FAILURE: bad", { status: 200 }) });
   assert.deepEqual(bad.deposited, []);
   assert.equal(bad.errors.length, 1);
