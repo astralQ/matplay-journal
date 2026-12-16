@@ -10,6 +10,7 @@
   "scripts": {
     "build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build.js",
     "check-gate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-gate.js",
+    "verify-live": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/verify-live.js",
     "deposit": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/deposit.js",
     "serve": "node scripts/serve.js",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test --test-concurrency=1 test/*.test.js"
