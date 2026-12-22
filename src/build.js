@@ -81,6 +81,10 @@ export async function build({ appPath, now, out = path.join(ROOT, "dist"), confi
     "/pdf/*", "  Cache-Control: public, max-age=86400",
     "/papers/*/cite.ris", "  Content-Type: application/x-research-info-systems; charset=utf-8",
     "/papers/*/cite.bib", "  Content-Type: application/x-bibtex; charset=utf-8",
+    // Other websites cannot embed the figures, covers or PDFs (browser rule), and AI crawlers are asked not to use them.
+    "/fig/*", "  Cross-Origin-Resource-Policy: same-site", "  X-Robots-Tag: noai, noimageai",
+    "/cover/*", "  Cross-Origin-Resource-Policy: same-site", "  X-Robots-Tag: noai, noimageai",
+    "/pdf/*", "  Cross-Origin-Resource-Policy: same-site", "  X-Robots-Tag: noai, noimageai",
     "/*", "  X-Content-Type-Options: nosniff", "  Referrer-Policy: strict-origin-when-cross-origin", "",
   ].join("\n"));
 

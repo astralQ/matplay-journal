@@ -400,7 +400,11 @@ ${r.tags.map((t) => `<category term="${x(t.name)}"/>`).join("")}
     }
     return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rows.join("\n")}\n</urlset>\n`;
   };
-  const robots = () => `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`;
+  // Search engines and scholarly indexers may read everything. AI training and bulk-scraping
+// crawlers are asked to stay out. A request that well-behaved crawlers honour; Cloudflare bot
+// rules cover the ones that ignore it.
+  const AI_CRAWLERS = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-Web", "anthropic-ai", "CCBot", "Google-Extended", "Applebot-Extended", "PerplexityBot", "Perplexity-User", "Bytespider", "Amazonbot", "meta-externalagent", "FacebookBot", "cohere-ai", "Diffbot", "ImagesiftBot", "Omgilibot", "YouBot", "Timpibot", "Kangaroo Bot", "DuckAssistBot", "MistralAI-User"];
+  const robots = () => `User-agent: *\nAllow: /\n\n${AI_CRAWLERS.map((a) => `User-agent: ${a}`).join("\n")}\nDisallow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`;
 
   return { indexPage, paperPage, policiesPage, notFoundPage, feed, sitemap, robots, risOf, bibtexOf, plainCite, creditOf, citationMetaOf, descriptionOf, paperPath, card, F };
 }
