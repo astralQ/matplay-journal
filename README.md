@@ -35,6 +35,16 @@ A paper's address `/papers/<key>/` uses its data key, never its displayed number
 
 `npm run deposit` posts Crossref 5.3.1 XML to https://doi.crossref.org/servlet/deposit with `CROSSREF_USERNAME` / `CROSSREF_PASSWORD` from the environment. It is a no-op until the prefix, the email and both secrets are set. No record is kept: each run deposits the papers published in the last 3 days (Crossref accepts redeposits of a DOI), and `--all` deposits every published paper.
 
+### Registration status (12/23/2026)
+
+| Item | Status | Next step |
+|---|---|---|
+| ISSN (online) | Application submitted to the U.S. ISSN Center on 12/23/2026, application number APPL0009066. Not assigned yet; the Center quotes about 6 weeks. | Answer any request for more documents, then set `JOURNAL_ISSN`. |
+| Crossref membership | Application received by Crossref on 12/07/2026 and waiting for review; Crossref quoted 17 working days (about 12/30/2026). | Pay the membership invoice after approval, then set `DOI_PREFIX`, `DEPOSITOR_EMAIL` and the two `CROSSREF_*` secrets. |
+| DOIs | None registered; no prefix yet, so deposits are off. | Once the prefix is set, run `npm run deposit -- --app <path> --all` once for the papers already published. The daily job covers new papers. |
+
+The ISSN application does not depend on the DOIs. Do not reply to Crossref's receipt email while waiting: a reply resets the place in the review queue.
+
 ## Corrections
 
 Published papers are not edited. A dated notice goes in `notices.json`: `{ "<key>": [{ "date": "MM/DD/YYYY", "text": "..." }] }`.
