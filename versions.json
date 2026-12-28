@@ -1,1 +1,37 @@
-{}
+{
+  "76": [
+    {
+      "version": 2,
+      "date": "12/28/2026",
+      "summary": "Version 2 reorganizes the paper into introduction, methods, results, discussion and conclusion, and adds background on β-Ga2O3 contacts and a section on what the results mean for choosing a contact stack. All calculated values, tables, figures and conclusions are unchanged."
+    }
+  ],
+  "77": [
+    {
+      "version": 2,
+      "date": "12/28/2026",
+      "summary": "Version 2 reorganizes the paper into introduction, methods, results, discussion and conclusion, and adds background on why the voltage drop matters for cell design. It corrects the sentence on reported NaFeO2 cycling: the limits 0.45 and 0.5 are amounts of Na extracted per formula unit, not Na content. All calculated values, tables, figures and conclusions are unchanged."
+    }
+  ],
+  "78": [
+    {
+      "version": 2,
+      "date": "12/28/2026",
+      "summary": "Version 2 reorganizes the paper into introduction, methods, results, discussion and conclusion. It corrects the statement that an Ia-3 form of Mg3Sb2 had not been observed: an Ia-3 β phase has been reported at about 1200 K and in (Bi,Ge)-alloyed samples. The proposed composition window is now stated as a 0 K result that may not hold at high temperature, and the proposed experiment specifies the annealing temperature and cooling. No calculated value changed."
+    }
+  ],
+  "79": [
+    {
+      "version": 2,
+      "date": "12/28/2026",
+      "summary": "Version 2 reorganizes the paper into introduction, methods, results, discussion and conclusion, with a fuller introduction and corrected wording in the translations. All calculated values, tables, figures and conclusions are unchanged."
+    }
+  ],
+  "80": [
+    {
+      "version": 2,
+      "date": "12/28/2026",
+      "summary": "Version 2 reorganizes the paper into introduction, methods, results, discussion and conclusion. It corrects the short summary, where the rank correlation is −0.91 (not −0.92) and d33 rises to, not by, 5.11 and 2.20 times the AlN value. All calculated values, tables, figures and conclusions are unchanged."
+    }
+  ]
+}
