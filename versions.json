@@ -47,6 +47,11 @@
       "version": 3,
       "date": "12/30/2026",
       "summary": "Version 2 said that yttrium departs from published density functional theory (DFT) only at x ≤ 0.25 and ranked scandium above yttrium. The published values show a stronger yttrium response at every fraction; at x = 0.5 they give about 7.6 times the d33 of AlN, where this calculation gives 2.20 times. Version 3 corrects the title and text, adds a table comparing the two, withdraws the ranking of scandium above yttrium as a guide, and limits the c/a thresholds to this calculation. No calculated value or figure changed."
+    },
+    {
+      "version": 4,
+      "date": "12/31/2026",
+      "summary": "Version 4 names a second pair of cells that the c/a ratio does not order: yttrium at x = 0.5 has a lower c/a than scandium at x = 0.375 but a smaller rise in d33. It also limits a statement about the cells at x = 0.5 to scandium and yttrium, because the gallium cell has a different structure, and corrects the wording of the Korean and Japanese texts. No calculated value, table or figure changed."
     }
   ]
 }
